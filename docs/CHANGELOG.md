@@ -4,6 +4,18 @@ All notable changes to HolyCode will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 12/02/2026
+
+### Changed
+
+- Refresh Node, OpenCode, Claude Code, npm, pnpm, Vite, ESLint, and OpenSpec within their current major versions.
+- Update GitHub CLI, delta, Wrangler and its declared runtime dependencies, plus Trivy and Docker Scout.
+- Refresh Python 3.13 hash locks, including pandas, FastAPI, Uvicorn, HTTPX and lxml.
+
+### Fixed
+
+- Document the existing Drizzle Kit manifest customization and esbuild substitution.
+
 ## [1.3.1] - 11/16/2026
 
 ### Changed

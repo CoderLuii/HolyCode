@@ -368,16 +368,16 @@ assert metadata.version("numpy") == "$EXPECTED_NUMPY"
 assert metadata.version("playwright") == "1.65.2"
 assert metadata.version("requests") == "2.34.2"
 assert metadata.version("Pillow") == "13.0.0"
-assert metadata.version("pandas") == "3.1.1"
+assert metadata.version("pandas") == "3.1.2"
 assert metadata.version("matplotlib") == "3.11.2"
 assert metadata.version("fonttools") == "4.65.0"
 assert metadata.version("tqdm") == "4.70.1"
-assert metadata.version("fastapi") == "0.163.1"
-assert metadata.version("uvicorn") == "0.54.0"
+assert metadata.version("fastapi") == "0.165.0"
+assert metadata.version("uvicorn") == "0.55.0"
 assert metadata.version("python-dotenv") == "1.2.4"
-assert metadata.version("Markdown") == "3.11.3"
+assert metadata.version("Markdown") == "3.11.4"
 assert metadata.version("opentelemetry-api") == "1.45.1"
-assert metadata.version("packaging") == "26.3"
+assert metadata.version("packaging") == "26.4"
 assert metadata.version("wheel") == "0.48.0"
 assert metadata.version("pip") == "26.3"
 assert metadata.version("rich") == "15.0.0"
@@ -476,7 +476,7 @@ PY
   python3 -m venv /tmp/holycode-python-seed
   /tmp/holycode-python-seed/bin/python -m pip install --no-index \
     --find-links /usr/local/share/holycode/python-seed \
-    pip==26.3 setuptools==84.2.1 packaging==26.3 wheel==0.48.0
+    pip==26.3 setuptools==84.2.1 packaging==26.4 wheel==0.48.0
   /tmp/holycode-python-seed/bin/python - <<PY
 import importlib.metadata as metadata
 import pip._vendor.msgpack as msgpack
@@ -484,7 +484,7 @@ import pip._vendor.pkg_resources as pkg_resources
 import pip._vendor.urllib3 as urllib3
 assert metadata.version("pip") == "26.3"
 assert metadata.version("setuptools") == "84.2.1"
-assert metadata.version("packaging") == "26.3"
+assert metadata.version("packaging") == "26.4"
 assert metadata.version("wheel") == "0.48.0"
 assert msgpack.__version__ == "1.2.4"
 assert pkg_resources.get_distribution("pip").version == "26.3"
@@ -597,9 +597,9 @@ EOF
   wrangler_miniflare_package=/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json
   wrangler_workerd_package=/usr/local/lib/node_modules/wrangler/node_modules/workerd/package.json
   wrangler_sharp_dir=/usr/local/lib/node_modules/wrangler/node_modules/sharp
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER || pkg.dependencies.miniflare!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.workerd!==\"1.20261113.1\" || pkg.dependencies.esbuild!==\"0.28.2\") process.exit(1)" "$wrangler_package"
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.sharp!==process.env.EXPECTED_WRANGLER_SHARP || pkg.dependencies.workerd!==\"1.20261113.1\") process.exit(1)" "$wrangler_miniflare_package"
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261113.1\") process.exit(1)" "$wrangler_workerd_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER || pkg.dependencies.miniflare!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.workerd!==\"1.20261129.1\" || pkg.dependencies.esbuild!==\"0.28.2\") process.exit(1)" "$wrangler_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.sharp!==process.env.EXPECTED_WRANGLER_SHARP || pkg.dependencies.workerd!==\"1.20261129.1\") process.exit(1)" "$wrangler_miniflare_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261129.1\") process.exit(1)" "$wrangler_workerd_package"
   node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_SHARP) process.exit(1)" "$wrangler_sharp_dir/package.json"
   case "$(uname -m)" in
     x86_64) wrangler_sharp_arch=x64 ;;
@@ -723,7 +723,7 @@ EOF
   workerd_count=0
   while IFS= read -r package_json; do
     workerd_dir="${package_json%/package.json}"
-    node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261113.1\") process.exit(1)" "$package_json"
+    node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261129.1\") process.exit(1)" "$package_json"
     test -x "$workerd_dir/bin/workerd"
     "$workerd_dir/bin/workerd" --version >/dev/null
     workerd_count=$((workerd_count + 1))
@@ -839,7 +839,7 @@ docker run --rm --network none --entrypoint sh \
   --mount "type=bind,src=$smoke_script_dir/test_node_gyp_native.mjs,dst=/tmp/test_node_gyp_native.mjs,readonly" \
   --mount "type=bind,src=$smoke_script_dir/test_pip_vendor_urllib3.py,dst=/tmp/test_pip_vendor_urllib3.py,readonly" \
   --mount "type=bind,src=$smoke_script_dir/verify_pip_vendor_record.py,dst=/tmp/verify_pip_vendor_record.py,readonly" \
-  "$image" -lc 'node /tmp/test_node_gyp_download.mjs && node /tmp/test_node_gyp_native.mjs && python3 /tmp/verify_pip_vendor_record.py && python3 /tmp/test_pip_vendor_urllib3.py && python3 -m venv /tmp/holycode-repaired-seed && /tmp/holycode-repaired-seed/bin/python -m pip install --no-index --no-deps --find-links /usr/local/share/holycode/python-seed pip==26.3 setuptools==84.2.1 packaging==26.3 wheel==0.48.0 && /tmp/holycode-repaired-seed/bin/python /tmp/verify_pip_vendor_record.py && /tmp/holycode-repaired-seed/bin/python /tmp/test_pip_vendor_urllib3.py'
+  "$image" -lc 'node /tmp/test_node_gyp_download.mjs && node /tmp/test_node_gyp_native.mjs && python3 /tmp/verify_pip_vendor_record.py && python3 /tmp/test_pip_vendor_urllib3.py && python3 -m venv /tmp/holycode-repaired-seed && /tmp/holycode-repaired-seed/bin/python -m pip install --no-index --no-deps --find-links /usr/local/share/holycode/python-seed pip==26.3 setuptools==84.2.1 packaging==26.4 wheel==0.48.0 && /tmp/holycode-repaired-seed/bin/python /tmp/verify_pip_vendor_record.py && /tmp/holycode-repaired-seed/bin/python /tmp/test_pip_vendor_urllib3.py'
 
 cliproxy_network="holycode-cliproxy-smoke-$$"
 cliproxy_mock="holycode-cliproxy-mock-$$"

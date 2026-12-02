@@ -12,9 +12,9 @@ general legal-compliance audit of every transitive package.
 - License: MIT
 - Copyright: Anomaly
 - Source: https://github.com/anomalyco/opencode
-- npm: https://www.npmjs.com/package/opencode-ai/v/1.19.5
+- npm: https://www.npmjs.com/package/opencode-ai/v/1.19.6
 - Website: https://opencode.ai
-- Version: 1.19.5
+- Version: 1.19.6
 
 OpenCode is the core AI coding agent bundled in HolyCode. It is installed
 via npm as a global package and runs as an s6-overlay supervised process.
@@ -78,7 +78,7 @@ project initialization occurs only when you explicitly run
 
 - License: Artistic-2.0
 - Source: https://github.com/npm/cli
-- Version: 12.2.2
+- Version: 12.2.3
 
 ### npm bundled node-gyp and Undici
 
@@ -86,7 +86,7 @@ project initialization occurs only when you explicitly run
 - Sources: https://github.com/nodejs/node-gyp and https://github.com/nodejs/undici
 - Versions: 13.0.0 and 6.29.1
 
-The official npm 12.2.2 payload owns node-gyp 13.0.0 and Undici 6.29.1.
+The official npm 12.2.3 payload owns node-gyp 13.0.0 and Undici 6.29.1.
 HolyCode uses that payload without dependency overlays. Paperclip owns a
 separate Undici copy.
 
@@ -150,12 +150,12 @@ permits the namespace syscalls required by Chromium's sandbox.
 ## Claude Code CLI
 
 - License: SEE LICENSE IN README.md
-- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.325
-- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.325.tgz
+- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.333
+- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.333.tgz
 - Legal agreements: https://code.claude.com/docs/en/legal-and-compliance
-- Version: 2.1.325
+- Version: 2.1.333
 
-Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.325`.
+Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.333`.
 The pinned package must retain its `LICENSE.md` legal-agreements notice.
 Final native image validation must prove that the installed CLI and
 Linux native payload carry the same notice. This is artifact evidence, not a
@@ -207,7 +207,7 @@ Connect dependency declaration.
 - License: MIT
 - Copyright: GitHub, Inc.
 - Source: https://github.com/cli/cli
-- Version: 2.104.0
+- Version: 2.106.0
 
 Installed from the official upstream Linux release archive after SHA-256
 verification.
@@ -232,7 +232,7 @@ verification.
 
 - License: BSD-3-Clause plus bundled third-party license texts
 - Source: https://github.com/pandas-dev/pandas
-- Version: 3.1.1
+- Version: 3.1.2
 
 The installed pandas distribution includes its primary license and bundled
 third-party notices in one license file. This notice does not reduce that file
@@ -264,7 +264,7 @@ The clean-resolved Python lock also includes these changed transitive packages:
 
 HolyCode uses the official, unmodified pip 26.3 wheel, including its vendored
 msgpack 1.2.4 (Apache-2.0), pkg_resources from setuptools 70.3.0 (MIT),
-urllib3 2.8.0 (MIT), and certifi 2026.10.23 (MPL-2.0).
+urllib3 2.8.0 (MIT), and certifi 2026.11.20 (MPL-2.0).
 The offline packaging seed uses that same official wheel. HolyCode does not
 rebuild pip or repair its vendored source or RECORD.
 
@@ -276,9 +276,9 @@ and https://github.com/certifi/python-certifi.
 
 - License: Apache-2.0 OR MIT
 - Source: https://github.com/cloudflare/workers-sdk
-- Version: 4.162.0
+- Version: 4.170.0
 
-Wrangler owns Miniflare 5.20261113.0-beta, workerd 1.20261113.1, and esbuild
+Wrangler owns Miniflare 5.20261129.0-beta, workerd 1.20261129.1, and esbuild
 0.28.2. The
 installed package manifests declare MIT for Miniflare and Apache-2.0 for
 workerd. Their selected npm package roots do not include license files, so this
@@ -289,7 +289,7 @@ images must verify the installed package roots and separate workerd payloads.
 
 - License: MIT
 - Source: https://github.com/pnpm/pnpm
-- Version: 12.21.0
+- Version: 12.25.1
 
 The selected package manifest declares MIT. Its npm package has no license file
 at the package root, so this notice does not claim one is bundled.
@@ -300,7 +300,7 @@ at the package root, so this notice does not claim one is bundled.
 - Source: https://github.com/nodejs/undici
 - Version: 7.30.2
 
-The official pnpm 12.21.0 tarball owns this internal copy. HolyCode preserves
+The official pnpm 12.25.1 tarball owns this internal copy. HolyCode preserves
 that payload and checks its exact embedded manifest; npm and Paperclip retain
 their separate owner graphs.
 

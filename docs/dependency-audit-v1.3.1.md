@@ -1,6 +1,6 @@
 # v1.3.1 dependency and release audit
 
-This release refreshes compatible official tools and libraries and adopts the simplified GitHub release workflow. It keeps the existing services, persistent paths, provider setup, browser controls and compatibility holds. No third-party source, manifest or vendored distribution is patched.
+This release refreshes compatible official tools and libraries and adopts the simplified GitHub release workflow. It keeps the existing services, persistent paths, provider setup, browser controls and compatibility holds. An existing Drizzle Kit install step edits its package manifest, removes the legacy loader and nested esbuild, and links the global esbuild pin. This is a manifest customization.
 
 ## Release identity and delivery
 

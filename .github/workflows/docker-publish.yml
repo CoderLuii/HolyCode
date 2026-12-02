@@ -21,9 +21,9 @@ env:
   DOCKERHUB_IMAGE: coderluii/holycode
   GHCR_IMAGE: ghcr.io/coderluii/holycode
   CANDIDATE_IMAGE: ghcr.io/coderluii/holycode
-  PREVIOUS_IMAGE: coderluii/holycode:1.3.0@sha256:0e720fccf15fe4a9c122d8c1b589812a11437e82376be4620341814d15f75b6f
-  PREVIOUS_VERSION: v1.3.0
-  RELEASE_VERSION: v1.3.1
+  PREVIOUS_IMAGE: coderluii/holycode:1.3.1@sha256:3d7f703716f8a7282f2145b677c122af10dafafde6ad4c630b54b632bb567894
+  PREVIOUS_VERSION: v1.3.1
+  RELEASE_VERSION: v1.3.2
 
 # Required secrets:
 #   DOCKERHUB_USERNAME - Docker Hub username with access to coderluii/holycode.
@@ -80,7 +80,7 @@ jobs:
       - name: Set up Node for Renovate validation
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24.22.3
+          node-version: 24.23.0
           cache: npm
           cache-dependency-path: |
             .github/workflows/pr-validation.yml
@@ -291,16 +291,16 @@ jobs:
             suffix: amd64
             runner: ubuntu-24.04
             scout_arch: amd64
-            scout_sha256: 9157cdc9372b478a8cd51dd53f5e9c74a7e34056ea291c65520bf76016fa72f4
+            scout_sha256: bd8d24896d2aa0f9e01d25830ac53cfd416a3254f8fbfce2cb10bcd7a1afe152
             trivy_arch: 64bit
-            trivy_sha256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+            trivy_sha256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
           - platform: linux/arm64
             suffix: arm64
             runner: ubuntu-24.04-arm
             scout_arch: arm64
-            scout_sha256: bcb16a65b7266413fea05e9dc352159485609e62a6cbd049207118b0aa7d8611
+            scout_sha256: 4396c268e310d692e2f1aeb41945e7acbb1829e0ab3d938f0bc9304de70cffaf
             trivy_arch: ARM64
-            trivy_sha256: ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3
+            trivy_sha256: fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595
     permissions:
       contents: read
       packages: read
@@ -374,7 +374,7 @@ jobs:
       - name: Install Trivy CLI
         env:
           TRIVY_SHA256: ${{ matrix.trivy_sha256 }}
-          TRIVY_VERSION: 0.76.2
+          TRIVY_VERSION: 0.77.0
         run: |
           set -euo pipefail
 
@@ -394,7 +394,7 @@ jobs:
       - name: Generate SPDX SBOM for Docker Scout
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.76.2
+          version: v0.77.0
           skip-setup-trivy: true
           cache-dir: ${{ runner.temp }}/trivy-${{ matrix.suffix }}
           image-ref: holycode-protected-validation:${{ matrix.suffix }}
@@ -404,7 +404,7 @@ jobs:
       - name: Install Docker Scout CLI
         env:
           SCOUT_SHA256: ${{ matrix.scout_sha256 }}
-          SCOUT_VERSION: 1.29.0
+          SCOUT_VERSION: 1.30.0
         run: |
           set -euo pipefail
 
@@ -483,7 +483,7 @@ jobs:
       - name: Trivy vulnerability report
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.76.2
+          version: v0.77.0
           skip-setup-trivy: true
           cache-dir: ${{ runner.temp }}/trivy-${{ matrix.suffix }}
           image-ref: holycode-protected-validation:${{ matrix.suffix }}
@@ -497,7 +497,7 @@ jobs:
       - name: Trivy fixable critical and high gate
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.76.2
+          version: v0.77.0
           skip-setup-trivy: true
           cache-dir: ${{ runner.temp }}/trivy-${{ matrix.suffix }}
           image-ref: holycode-protected-validation:${{ matrix.suffix }}

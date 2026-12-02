@@ -1,5 +1,5 @@
 {
-  "npmVersion": "12.2.2",
+  "npmVersion": "12.2.3",
   "mode": "deny-by-default",
   "allowScripts": {
     "@embedded-postgres/linux-x64@18.1.0-beta.16": {
@@ -22,27 +22,27 @@
       },
       "reason": "Paperclip requires the packaged PostgreSQL library symlinks before it drops to the unprivileged runtime user."
     },
-    "@anthropic-ai/claude-code@2.1.325": {
+    "opencode-ai@1.19.6": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-OUxCb0sx734zJh9zGTP9oF01gZ44DCGFaw7hgD4byepjRRGyvHzgUOwC7dlCgVIljV6CiEVDjq+anY3GUvKFQw==",
-      "scripts": {
-        "postinstall": "node install.cjs"
-      },
-      "reason": "Claude Code uses this script to install its pinned platform-native binary."
-    },
-    "opencode-ai@1.19.5": {
-      "architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "integrity": "sha512-tEqMvQahfhdDj8vceYpXtoIrvjPXm5XRfetWnPN5YISueU7adNx9JcUA3zZ+2GKuDVgDpGdQe1ZLtCZDjqodvA==",
+      "integrity": "sha512-x0yTvlq3Cyhp3z1IhsNlktLa9M/FSbpMWiDlcGljKMTlBKdHM/um/03JedJa71N2yNlHkOvOPI0H4tbyXuuGwA==",
       "scripts": {
         "postinstall": "node ./postinstall.mjs"
       },
       "reason": "OpenCode uses this script to hydrate its pinned platform CLI and refuses to start without it."
+    },
+    "@anthropic-ai/claude-code@2.1.333": {
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "integrity": "sha512-bJ3mSNv5ggNvqiR0aYAwx+cydq4eMogq81K85JROPJxY9JUdGSZWu5y2PKFjKnvPqQMD3t7TIDGHcNaMTiR4JA==",
+      "scripts": {
+        "postinstall": "node install.cjs"
+      },
+      "reason": "Claude Code uses this script to install its pinned platform-native binary."
     }
   },
   "blockedScripts": {
@@ -101,28 +101,28 @@
       },
       "reason": "The packaged Prisma engine is verified by the CLI smoke test."
     },
-    "workerd@1.20261113.1": {
+    "pnpm@12.25.1": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-FJP8Bm1jiiJTE2xpSIhT9JkMaKzU54y9Jk0q7n3BLWyWdUNsn35QGCqARcqXGwO3FGkvahhYqUEG2bJzlgcfhw==",
-      "scripts": {
-        "postinstall": "node install.js"
-      },
-      "reason": "Wrangler ships the platform binary, which is executed directly during validation."
-    },
-    "pnpm@12.21.0": {
-      "architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "integrity": "sha512-Zv2CeO4ok1zpUXktNDZ/869cQyonVkRYIwKVM4NbjaUpu+C+UTCv1W7QcT+4eJ5Hutgtk71a4v5UsVVi1idu8A==",
+      "integrity": "sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag==",
       "scripts": {
         "preinstall": "node install.js",
         "postinstall": "node install.js"
       },
       "reason": "The packaged pnpm launchers work with lifecycle hydration blocked and are exercised by the offline project fixture."
+    },
+    "workerd@1.20261129.1": {
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "integrity": "sha512-ASqCkTnd53qhWVKaqkPHOS/KbzaO8ps58nMuvRxfKsQOaXvzf0ncoyCdODEW+ond8tUHArF8Y9h2zfYqXcm8jw==",
+      "scripts": {
+        "postinstall": "node install.js"
+      },
+      "reason": "Wrangler ships the platform binary, which is executed directly during validation."
     }
   }
 }

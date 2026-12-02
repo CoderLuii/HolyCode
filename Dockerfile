@@ -4,13 +4,13 @@
 # ==============================================================================
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GITHUB_CLI_VERSION=2.104.0
+ARG GITHUB_CLI_VERSION=2.106.0
 # renovate: datasource=github-releases depName=junegunn/fzf
 ARG FZF_VERSION=0.75.0
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
 ARG LAZYGIT_VERSION=0.66.3
 
-FROM node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 
 # ---------- Build args ----------
 ARG GITHUB_CLI_VERSION
@@ -19,13 +19,13 @@ ARG LAZYGIT_VERSION
 # renovate: datasource=github-releases depName=just-containers/s6-overlay
 ARG S6_OVERLAY_VERSION=3.2.3.2
 # renovate: datasource=github-releases depName=dandavison/delta
-ARG DELTA_VERSION=0.20.1
+ARG DELTA_VERSION=0.23.0
 # renovate: datasource=github-releases depName=eza-community/eza
 ARG EZA_VERSION=0.23.5
 # renovate: datasource=npm depName=opencode-ai
-ARG OPENCODE_VERSION=1.19.5
+ARG OPENCODE_VERSION=1.19.6
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.325
+ARG CLAUDE_CODE_VERSION=2.1.333
 # renovate: datasource=npm depName=paperclipai
 ARG PAPERCLIP_VERSION=2026.831.1
 # renovate: datasource=npm depName=@cursor/sdk
@@ -33,7 +33,7 @@ ARG PAPERCLIP_CURSOR_SDK_VERSION=1.4.0
 # renovate: datasource=npm depName=jsdom
 ARG PAPERCLIP_JSDOM_VERSION=30.1.3
 # renovate: datasource=npm depName=@fission-ai/openspec
-ARG OPENSPEC_VERSION=1.14.3
+ARG OPENSPEC_VERSION=1.17.0
 # renovate: datasource=npm depName=undici
 ARG PAPERCLIP_UNDICI_VERSION=8.12.4
 # renovate: datasource=npm depName=opencode-claude-auth
@@ -41,7 +41,7 @@ ARG CLAUDE_AUTH_PLUGIN_VERSION=2.2.1
 # renovate: datasource=npm depName=typescript
 ARG TYPESCRIPT_VERSION=6.0.3
 # renovate: datasource=npm depName=npm
-ARG NPM_VERSION=12.2.2
+ARG NPM_VERSION=12.2.3
 # renovate: datasource=npm depName=node-gyp
 ARG NPM_NODE_GYP_VERSION=13.0.0
 # renovate: datasource=npm depName=undici
@@ -51,9 +51,9 @@ ARG PM2_JS_YAML_VERSION=4.3.2
 # renovate: datasource=npm depName=tsx
 ARG TSX_VERSION=4.23.15
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.21.0
+ARG PNPM_VERSION=12.25.1
 # renovate: datasource=npm depName=vite
-ARG VITE_VERSION=8.3.8
+ARG VITE_VERSION=8.4.0
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.1
 # renovate: datasource=npm depName=prisma
@@ -65,15 +65,15 @@ ARG PRISMA_MYSQL2_VERSION=3.24.4
 # renovate: datasource=npm depName=lighthouse
 ARG LIGHTHOUSE_VERSION=13.6.0
 # renovate: datasource=npm depName=wrangler
-ARG WRANGLER_VERSION=4.162.0
+ARG WRANGLER_VERSION=4.170.0
 # renovate: datasource=npm depName=miniflare
-ARG WRANGLER_MINIFLARE_VERSION=5.20261113.0-beta
+ARG WRANGLER_MINIFLARE_VERSION=5.20261129.0-beta
 # renovate: datasource=npm depName=sharp
 ARG WRANGLER_SHARP_VERSION=0.35.5
 # renovate: datasource=npm depName=@img/sharp-libvips-linux-x64
 ARG WRANGLER_SHARP_LIBVIPS_VERSION=1.3.4
 # renovate: datasource=npm depName=eslint
-ARG ESLINT_VERSION=10.15.0
+ARG ESLINT_VERSION=10.16.0
 # renovate: datasource=pypi depName=numpy
 ARG NUMPY_VERSION=2.5.5
 # renovate: datasource=pypi depName=pip
@@ -83,8 +83,8 @@ ARG PIP_VENDOR_PKG_RESOURCES_VERSION=70.3.0
 ARG PIP_VENDOR_URLLIB3_VERSION=2.8.0
 # renovate: datasource=pypi depName=setuptools
 ARG SETUPTOOLS_VERSION=84.2.1
-ARG RELEASE_APT_REFRESH=2026-11-16
-ARG RELEASE_VERSION=v1.3.1
+ARG RELEASE_APT_REFRESH=2026-12-02
+ARG RELEASE_VERSION=v1.3.2
 ARG TARGETARCH
 
 LABEL org.opencontainers.image.source=https://github.com/CoderLuii/HolyCode \
@@ -218,8 +218,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ---------- GitHub CLI ----------
 RUN GH_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "cb34cefc6f4e77b90731374a2b737516bb8f3033c6ca46aa949e5344f68069e3";; \
-      *) echo "98cb101ad87dbbd3f6b2f2bfcbd43197ccd07643140121d8a9cfaa91eadbc24e";; \
+      arm64) echo "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67";; \
+      *) echo "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/gh.tar.gz \
       "https://github.com/cli/cli/releases/download/v${GITHUB_CLI_VERSION}/gh_${GITHUB_CLI_VERSION}_linux_${TARGETARCH}.tar.gz" && \
@@ -246,8 +246,8 @@ RUN LAZYGIT_ARCH=$(case "$TARGETARCH" in arm64) echo "arm64";; *) echo "x86_64";
 # ---------- delta (git diff pager) ----------
 RUN DELTA_ARCH=$(case "$TARGETARCH" in arm64) echo "aarch64-unknown-linux-gnu";; *) echo "x86_64-unknown-linux-gnu";; esac) && \
     DELTA_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "da7f4338f593572ff426ae153e0870e2fdc72729416eff551b40cdeb67940db8";; \
-      *) echo "50f08c879f84c81ceb220e476491a7f492d2c9c671e79918cc44badf961a6240";; \
+      arm64) echo "372f3247b8a53201f254a914afebf168e56428d2bb4a2066c6cdf917c6a2ba21";; \
+      *) echo "eca9c305f0164bc51413f68aa0722c5bf9d879881fe006a65464ff4325519f26";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/delta.tar.gz \
       "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/delta-${DELTA_VERSION}-${DELTA_ARCH}.tar.gz" && \
@@ -327,11 +327,11 @@ RUN npm install -g --ignore-scripts "npm@${NPM_VERSION}" && \
     test "$(npm prefix -g)" = "/usr/local" && \
     npm ls -g brace-expansion tar ip-address --all >/dev/null && \
     rm -rf /root/.npm
-# npm 12.2.2 owns the fixed brace-expansion, tar, and ip-address dependency graph.
+# npm 12.2.3 owns the fixed brace-expansion, tar, and ip-address dependency graph.
 # Exercise npm's official bundled node-gyp and Undici without replacements.
 COPY scripts/test_node_gyp_download.mjs /tmp/test_node_gyp_download.mjs
 COPY scripts/test_node_gyp_native.mjs /tmp/test_node_gyp_native.mjs
-RUN node -e 'const npm=require("/usr/local/lib/node_modules/npm/package.json"); const gyp=require("/usr/local/lib/node_modules/npm/node_modules/node-gyp/package.json"); const undici=require("/usr/local/lib/node_modules/npm/node_modules/undici/package.json"); if(npm.version!=="12.2.2" || npm.dependencies["node-gyp"]!=="^13.0.0" || gyp.version!=="13.0.0" || gyp.dependencies.undici!=="^6.25.0" || undici.version!=="6.29.1") process.exit(1)' && \
+RUN node -e 'const npm=require("/usr/local/lib/node_modules/npm/package.json"); const gyp=require("/usr/local/lib/node_modules/npm/node_modules/node-gyp/package.json"); const undici=require("/usr/local/lib/node_modules/npm/node_modules/undici/package.json"); if(npm.version!=="12.2.3" || npm.dependencies["node-gyp"]!=="^13.0.0" || gyp.version!=="13.0.0" || gyp.dependencies.undici!=="^6.25.0" || undici.version!=="6.29.1") process.exit(1)' && \
     (cd /usr/local/lib/node_modules/npm && npm ls node-gyp undici --all >/dev/null) && \
     node /tmp/test_node_gyp_download.mjs && \
     node /tmp/test_node_gyp_native.mjs && \
@@ -404,29 +404,29 @@ RUN npm ls -g pm2 --all >/dev/null && \
     test ! -d /usr/local/lib/node_modules/pm2/node_modules/basic-ftp && \
     rm -rf /root/.npm
 
-# Wrangler 4.162.0 owns Miniflare 5.20261113.0-beta and workerd 1.20261113.1;
+# Wrangler 4.170.0 owns Miniflare 5.20261129.0-beta and workerd 1.20261129.1;
 # Miniflare owns the same workerd and the fixed Sharp release. Bind each owner.
 RUN WRANGLER_SHARP_INTEGRITY="sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==" && \
     test "$(npm view "sharp@${WRANGLER_SHARP_VERSION}" dist.integrity)" = "$WRANGLER_SHARP_INTEGRITY" && \
     test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.miniflare)" = "${WRANGLER_MINIFLARE_VERSION}" && \
-    test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261113.1" && \
+    test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261129.1" && \
     test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.esbuild)" = "0.28.2" && \
     test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.sharp)" = "${WRANGLER_SHARP_VERSION}" && \
-    test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261113.1" && \
+    test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261129.1" && \
     WRANGLER_PACKAGE=/usr/local/lib/node_modules/wrangler/package.json && \
     WRANGLER_NODE_MODULES=/usr/local/lib/node_modules/wrangler/node_modules && \
     WRANGLER_MINIFLARE_PACKAGE="$WRANGLER_NODE_MODULES/miniflare/package.json" && \
     WRANGLER_WORKERD_PACKAGE="$WRANGLER_NODE_MODULES/workerd/package.json" && \
     WRANGLER_SHARP_DIR="$WRANGLER_NODE_MODULES/sharp" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_PACKAGE")" = "${WRANGLER_VERSION}" && \
-    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.miniflare!==process.argv[2] || pkg.dependencies.workerd!=="1.20261113.1" || pkg.dependencies.esbuild!=="0.28.2") process.exit(1)' \
+    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.miniflare!==process.argv[2] || pkg.dependencies.workerd!=="1.20261129.1" || pkg.dependencies.esbuild!=="0.28.2") process.exit(1)' \
       "$WRANGLER_PACKAGE" "${WRANGLER_MINIFLARE_VERSION}" && \
     node -e 'const pkg=require(process.argv[1]); if(pkg.version!==process.argv[2] || pkg.dependencies.sharp!==process.argv[3]) process.exit(1)' \
       "$WRANGLER_MINIFLARE_PACKAGE" "${WRANGLER_MINIFLARE_VERSION}" "${WRANGLER_SHARP_VERSION}" && \
-    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.workerd!=="1.20261113.1") process.exit(1)' \
+    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.workerd!=="1.20261129.1") process.exit(1)' \
       "$WRANGLER_MINIFLARE_PACKAGE" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_WORKERD_PACKAGE")" = \
-      "1.20261113.1" && \
+      "1.20261129.1" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_SHARP_DIR/package.json")" = \
       "${WRANGLER_SHARP_VERSION}" && \
     case "${TARGETARCH}" in \
@@ -567,7 +567,7 @@ RUN mkdir -p /usr/local/share/holycode/python-seed && \
     /tmp/holycode-pip-seed-check/bin/python -m pip install --no-index --no-deps \
       --find-links /usr/local/share/holycode/python-seed \
       "pip==${PIP_VERSION}" "setuptools==${SETUPTOOLS_VERSION}" \
-      "packaging==26.3" "wheel==0.48.0" && \
+      "packaging==26.4" "wheel==0.48.0" && \
     /tmp/holycode-pip-seed-check/bin/python /tmp/verify_pip_vendor_record.py && \
     /tmp/holycode-pip-seed-check/bin/python /tmp/test_pip_vendor_urllib3.py && \
     /tmp/holycode-pip-seed-check/bin/python -c 'import pip._vendor.msgpack as m,pip._vendor.urllib3 as u; import pip._vendor.pkg_resources as p; assert m.__version__=="1.2.4" and u.__version__=="2.8.0" and p.get_distribution("pip").version=="26.3"' && \

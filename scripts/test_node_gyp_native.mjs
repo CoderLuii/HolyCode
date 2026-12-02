@@ -15,7 +15,7 @@ const nodeGypPackage = require(join(nodeGypRoot, "package.json"));
 const undiciPackagePath = require.resolve("undici/package.json", { paths: [nodeGypRoot] });
 const undiciPackage = require(undiciPackagePath);
 
-assert.equal(npmPackage.version, "12.2.2");
+assert.equal(npmPackage.version, "12.2.3");
 assert.equal(npmPackage.dependencies["node-gyp"], "^13.0.0");
 assert.equal(nodeGypPackage.version, "13.0.0");
 assert.equal(nodeGypPackage.dependencies.undici, "^6.25.0");

@@ -1,4 +1,4 @@
 pip==26.3
 setuptools==84.2.1
-packaging==26.3
+packaging==26.4
 wheel==0.48.0

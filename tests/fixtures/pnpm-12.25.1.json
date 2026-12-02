@@ -1,10 +1,10 @@
 {
   "pnpm": {
-    "version": "12.21.0",
+    "version": "12.25.1",
     "dist": {
-      "shasum": "6572957f63147347752207fd9435b926dafdccfa",
-      "tarball": "https://registry.npmjs.org/pnpm/-/pnpm-12.21.0.tgz",
-      "integrity": "sha512-Zv2CeO4ok1zpUXktNDZ/869cQyonVkRYIwKVM4NbjaUpu+C+UTCv1W7QcT+4eJ5Hutgtk71a4v5UsVVi1idu8A=="
+      "shasum": "a9d704494b863f4bcdc251f8549ed45a398f278d",
+      "tarball": "https://registry.npmjs.org/pnpm/-/pnpm-12.25.1.tgz",
+      "integrity": "sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag=="
     }
   },
   "bundledUndici": {
