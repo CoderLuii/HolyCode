@@ -178,27 +178,27 @@ architecture, and lifecycle-script body before running the exact embedded Postgr
 postinstall needed to hydrate its packaged library symlinks. Paperclip then runs as
 an unprivileged user. Used only when ENABLE_PAPERCLIP=true.
 
-### Paperclip-scoped Cursor SDK 1.4.0
+### Paperclip-scoped Cursor SDK 1.5.3
 
 - License: Cursor SDK License (use subject to Cursor's Terms of Service)
 - Copyright: Anysphere Inc.
 - Source: https://github.com/cursor/cursor
-- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.4.0
+- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.5.3
 
 The published npm payload includes `LICENSE.md` with the Cursor SDK License
-notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.4.0` through its
+notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.5.3` through its
 `^1.0.28` declaration. The installed SDK no longer declares Connect's Node
 transport. This records the bundled notice; it is not legal clearance for
 Cursor service use.
 
-### Paperclip-scoped jsdom 30.1.3 and Undici 8.12.4
+### Paperclip-scoped jsdom 30.1.3 and Undici 8.14.0
 
 - License: MIT (each package includes its own license text)
 - Sources: https://github.com/jsdom/jsdom and https://github.com/nodejs/undici
-- npm: https://www.npmjs.com/package/jsdom/v/30.1.3 and https://www.npmjs.com/package/undici/v/8.12.4
+- npm: https://www.npmjs.com/package/jsdom/v/30.1.3 and https://www.npmjs.com/package/undici/v/8.14.0
 
 Paperclip's server resolves jsdom 30.1.3; jsdom declares `undici ^8.12.1` and
-currently resolves Undici 8.12.4. HolyCode checks that owner graph and exercises
+currently resolves Undici 8.14.0. HolyCode checks that owner graph and exercises
 jsdom's loopback URL fetch. It no longer replaces Undici or changes an installed
 Connect dependency declaration.
 

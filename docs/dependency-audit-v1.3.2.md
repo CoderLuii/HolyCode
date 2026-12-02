@@ -4,7 +4,7 @@ Node 24.23.0, OpenCode 1.19.6, Claude Code 2.1.333, npm 12.2.3, pnpm 12.25.1, Vi
 
 npm keeps its bundled node-gyp and Undici. pnpm keeps its bundled Undici 7.30.2. Drizzle Kit retains the existing local manifest customization that replaces the legacy loader and nested esbuild with the global esbuild pin.
 
-Keep Paperclip and its current SDK/DOM tree, Claude Auth 2, TypeScript 6, Prisma 7, json-server 0.17, and Apprise 1 until separate upgrade checks cover the migration, owner graph, or feature compatibility. Paperclip rollback uses v1.3.1 with untouched pre-upgrade copies of all persistent volumes.
+Paperclip stays at 2026.831.1 with Cursor SDK 1.5.3 and jsdom-owned Undici 8.14.0, as resolved by the upstream manifests. The adapter API and missing-key checks pass locally. Keep Claude Auth 2, TypeScript 6, Prisma 7, json-server 0.17, and Apprise 1 until separate upgrade checks cover the migration, owner graph, or feature compatibility. Paperclip rollback uses v1.3.1 with untouched pre-upgrade copies of all persistent volumes.
 
 ## Security delivery policy
 

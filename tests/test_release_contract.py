@@ -92,10 +92,10 @@ class ReleaseContractTests(unittest.TestCase):
             "ARG OPENCODE_VERSION=1.19.6",
             "ARG CLAUDE_CODE_VERSION=2.1.333",
             "ARG PAPERCLIP_VERSION=2026.831.1",
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.4.0",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.3",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
             "ARG OPENSPEC_VERSION=1.17.0",
-            "ARG PAPERCLIP_UNDICI_VERSION=8.12.4",
+            "ARG PAPERCLIP_UNDICI_VERSION=8.14.0",
             "ARG CLAUDE_AUTH_PLUGIN_VERSION=2.2.1",
             "ARG TYPESCRIPT_VERSION=6.0.3",
             "ARG NPM_VERSION=12.2.3",
@@ -347,7 +347,7 @@ class ReleaseContractTests(unittest.TestCase):
             self.assertEqual(old_count, int(match.group(2)), lines[index])
             self.assertEqual(new_count, int(match.group(4)), lines[index])
         self.assertIn("verify-pip-vendor-record.py", self.dockerfile)
-        self.assertIn("ARG PAPERCLIP_UNDICI_VERSION=8.12.4", self.dockerfile)
+        self.assertIn("ARG PAPERCLIP_UNDICI_VERSION=8.14.0", self.dockerfile)
         self.assertNotIn("python3 python3-pip python3-venv", self.dockerfile)
         self.assertIn("python3 python3-venv", self.dockerfile)
         self.assertIn("python3 -m venv /tmp/holycode-pip-bootstrap", self.dockerfile)
@@ -481,13 +481,13 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_paperclip_resolved_owner_graph_is_guarded_without_obsolete_overlay(self):
         for value in (
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.4.0",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.3",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
-            "ARG PAPERCLIP_UNDICI_VERSION=8.12.4",
-            "sha512-I3ICV4z8Qcj1DikmbVrAAIYMm5LzxJ/Q9uygkRnq3XXeF+5uzCoUYEqQMEsDh5RpkJ5IY9DZNHgG8adCEwRgbg==",
+            "ARG PAPERCLIP_UNDICI_VERSION=8.14.0",
+            "sha512-tZXwtxEzxMrt08v3nYeMKQ+siLz2pbqKFCdoIYjevQIkF8orkX/IvNsRhFzCY/z0YcSF3+4VXy0BIdzsT4d9yg==",
             'fail("Paperclip Cursor SDK version mismatch",',
             "sha512-hQMUPvRgN7KxsfIytDQji7bimuJeRQa6Qo5+iuiZQk5CafeRxLIA10/cG5YCBFNpD9RO3oqIiN4CO1Y44kxqXg==",
-            "sha512-8Mx+uNKKER2bA4AdtedkqRbwUCIJFr2nJckXRe5yrDqzePqwLP7VNcctN8/XdmDSbF7mS+jJKIszlL+vbam1VA==",
+            "sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==",
             'adapter.dependencies["@cursor/sdk"]!=="^1.0.28"',
             'sdk.dependencies["@connectrpc/connect-node"]!==undefined',
             'jsdom.dependencies.undici!=="^8.12.1"',
@@ -525,7 +525,7 @@ class ReleaseContractTests(unittest.TestCase):
         if not node:
             self.skipTest("Node is required for the extracted build-guard fixture")
         fixture = json.loads(
-            (ROOT / "tests" / "fixtures" / "paperclip-undici-8.12.4.json").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "paperclip-undici-8.14.0.json").read_text(encoding="utf-8")
         )
         guard = re.search(
             r"node -e '([^'\n]*Paperclip Undici resolved version mismatch[^'\n]*)'",
@@ -1139,8 +1139,8 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("not a zero-vulnerability claim", self.readme)
         self.assertIn("not a zero-vulnerability claim", self.dockerhub)
         self.assertIn("js-yaml 4.3.2", self.notices)
-        self.assertIn("Paperclip-scoped Cursor SDK 1.4.0", self.notices)
-        self.assertIn("Paperclip-scoped jsdom 30.1.3 and Undici 8.12.4", self.notices)
+        self.assertIn("Paperclip-scoped Cursor SDK 1.5.3", self.notices)
+        self.assertIn("Paperclip-scoped jsdom 30.1.3 and Undici 8.14.0", self.notices)
         self.assertNotIn("Undici 6.29.0 replacement", self.readme)
         self.assertIn("npm 12.2.3", self.notices)
         self.assertIn("Prisma 7.10.1", self.notices)

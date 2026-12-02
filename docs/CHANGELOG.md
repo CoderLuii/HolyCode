@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Refresh Node, OpenCode, Claude Code, npm, pnpm, Vite, ESLint, and OpenSpec within their current major versions.
 - Update GitHub CLI, delta, Wrangler and its declared runtime dependencies, plus Trivy and Docker Scout.
 - Refresh Python 3.13 hash locks, including pandas, FastAPI, Uvicorn, HTTPX and lxml.
+- Update the Cursor SDK and Undici versions resolved by the existing Paperclip dependency ranges.
 
 ### Fixed
 
