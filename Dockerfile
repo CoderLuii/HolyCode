@@ -4,13 +4,13 @@
 # ==============================================================================
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GITHUB_CLI_VERSION=2.106.0
+ARG GITHUB_CLI_VERSION=2.106.1
 # renovate: datasource=github-releases depName=junegunn/fzf
 ARG FZF_VERSION=0.75.0
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
 ARG LAZYGIT_VERSION=0.66.3
 
-FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 
 # ---------- Build args ----------
 ARG GITHUB_CLI_VERSION
@@ -25,17 +25,17 @@ ARG EZA_VERSION=0.23.5
 # renovate: datasource=npm depName=opencode-ai
 ARG OPENCODE_VERSION=1.19.6
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.333
+ARG CLAUDE_CODE_VERSION=2.1.341
 # renovate: datasource=npm depName=paperclipai
 ARG PAPERCLIP_VERSION=2026.831.1
 # renovate: datasource=npm depName=@cursor/sdk
-ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.3
+ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7
 # renovate: datasource=npm depName=jsdom
 ARG PAPERCLIP_JSDOM_VERSION=30.1.3
 # renovate: datasource=npm depName=@fission-ai/openspec
 ARG OPENSPEC_VERSION=1.17.0
 # renovate: datasource=npm depName=undici
-ARG PAPERCLIP_UNDICI_VERSION=8.14.0
+ARG PAPERCLIP_UNDICI_VERSION=8.14.1
 # renovate: datasource=npm depName=opencode-claude-auth
 ARG CLAUDE_AUTH_PLUGIN_VERSION=2.2.1
 # renovate: datasource=npm depName=typescript
@@ -51,11 +51,11 @@ ARG PM2_JS_YAML_VERSION=4.3.2
 # renovate: datasource=npm depName=tsx
 ARG TSX_VERSION=4.23.15
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.25.1
+ARG PNPM_VERSION=12.28.0
 # renovate: datasource=npm depName=vite
-ARG VITE_VERSION=8.4.0
+ARG VITE_VERSION=8.4.2
 # renovate: datasource=npm depName=prettier
-ARG PRETTIER_VERSION=3.10.1
+ARG PRETTIER_VERSION=3.10.2
 # renovate: datasource=npm depName=prisma
 ARG PRISMA_VERSION=7.10.1
 # renovate: datasource=npm depName=deepmerge-ts
@@ -84,7 +84,7 @@ ARG PIP_VENDOR_URLLIB3_VERSION=2.8.0
 # renovate: datasource=pypi depName=setuptools
 ARG SETUPTOOLS_VERSION=84.2.1
 ARG RELEASE_APT_REFRESH=2026-12-02
-ARG RELEASE_VERSION=v1.3.2
+ARG RELEASE_VERSION=v1.3.3
 ARG TARGETARCH
 
 LABEL org.opencontainers.image.source=https://github.com/CoderLuii/HolyCode \
@@ -218,8 +218,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ---------- GitHub CLI ----------
 RUN GH_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67";; \
-      *) echo "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033";; \
+      arm64) echo "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024";; \
+      *) echo "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/gh.tar.gz \
       "https://github.com/cli/cli/releases/download/v${GITHUB_CLI_VERSION}/gh_${GITHUB_CLI_VERSION}_linux_${TARGETARCH}.tar.gz" && \
@@ -493,11 +493,11 @@ RUN npm i -g --ignore-scripts \
 # Paperclip's current Cursor SDK no longer installs Connect's Node transport.
 # The remaining Undici is jsdom's 8.x dependency; guard the resolved owners.
 RUN test "$(npm view "@cursor/sdk@${PAPERCLIP_CURSOR_SDK_VERSION}" dist.integrity)" = \
-      "sha512-tZXwtxEzxMrt08v3nYeMKQ+siLz2pbqKFCdoIYjevQIkF8orkX/IvNsRhFzCY/z0YcSF3+4VXy0BIdzsT4d9yg==" && \
+      "sha512-940JqquS1INIbL2bAKiUQqm9pElP2KQxfHKOL5jZD5yHXNHqtc9HO1cJ0+xlpdn3fT9BxzKEHbyr3uCwz/iwVg==" && \
     test "$(npm view "jsdom@${PAPERCLIP_JSDOM_VERSION}" dist.integrity)" = \
       "sha512-hQMUPvRgN7KxsfIytDQji7bimuJeRQa6Qo5+iuiZQk5CafeRxLIA10/cG5YCBFNpD9RO3oqIiN4CO1Y44kxqXg==" && \
     test "$(npm view "undici@${PAPERCLIP_UNDICI_VERSION}" dist.integrity)" = \
-      "sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==" && \
+      "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==" && \
     CONNECT_NODE_PACKAGE=/usr/local/lib/node_modules/paperclipai/node_modules/@connectrpc/connect-node/package.json && \
     test ! -e "$CONNECT_NODE_PACKAGE" && \
     test "$(find /usr/local/lib/node_modules/paperclipai -path '*/@connectrpc/connect-node/package.json' -type f | wc -l)" -eq 0 && \

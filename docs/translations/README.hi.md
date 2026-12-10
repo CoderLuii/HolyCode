@@ -428,14 +428,14 @@ services:
 
 | रनटाइम | वर्शन |
 |---------|---------|
-| Node.js | 24.23.0 (LTS) |
+| Node.js | 24.24.0 (LTS) |
 | npm | 12.2.3 |
 | Python | 3.13 (Trixie) |
 | pip | Python 3.13 के साथ बंडल्ड |
 
 > Release tags ठीक `vX.Y.Z` का उपयोग करते हैं. Docker image tags से `v` हटा रहता है. `v1.0.9` के बाद `v1.1.0`, `v1.1.9` के बाद `v1.2.0`, और `v1.9.9` के बाद `v2.0.0` आता है. `v1.0.10` से `v1.0.13` तक अपरिवर्तनीय हैं.
 
-> Current v1.3.2 pins: Node.js 24.23.0, OpenCode 1.19.6, OpenSpec 1.17.0, Claude Code 2.1.333, npm 12.2.3, pnpm 12.25.1, PM2 7.1.2, Wrangler 4.170.0 (Miniflare 5.20261129.0-beta, workerd 1.20261129.1), Lighthouse 13.6.0, pip 26.3, Playwright 1.65.2, certifi 2026.11.20, and GitHub CLI 2.106.0. Paperclip 2026.831.1, Claude Auth 2.2.1, TypeScript 6.0.3, and json-server 0.17.4 stay pinned. npm, PM2, and pip use their official payloads without dependency overlays or vendor repairs. Native image qualification runs once in the manual GitHub release workflow after local source checks; promotion reuses the verified images. See the [release guide](../local-validation.md). Hermes and managed oh-my-openagent remain unavailable; external CLIProxyAPI endpoints remain supported.
+> Current v1.3.3 pins: Node.js 24.24.0, OpenCode 1.19.6, OpenSpec 1.17.0, Claude Code 2.1.341, npm 12.2.3, pnpm 12.28.0, PM2 7.1.2, Wrangler 4.170.0 (Miniflare 5.20261129.0-beta, workerd 1.20261129.1), Lighthouse 13.6.0, pip 26.3, Playwright 1.65.2, certifi 2026.11.20, and GitHub CLI 2.106.1. Paperclip 2026.831.1, Claude Auth 2.2.1, TypeScript 6.0.3, and json-server 0.17.4 stay pinned. npm, PM2, and pip use their official payloads without dependency overlays or vendor repairs. Native image qualification runs once in the manual GitHub release workflow after local source checks; promotion reuses the verified images. See the [release guide](../local-validation.md). Hermes and managed oh-my-openagent remain unavailable; external CLIProxyAPI endpoints remain supported.
 
 </details>
 
@@ -686,7 +686,7 @@ environment:
 
 अगर आप `v1.1.3` से पहले के release से अपग्रेड कर रहे हैं, तो ऊपर दी गई seccomp प्रोफ़ाइल डाउनलोड करें और कंटेनर को री-क्रिएट करने से पहले `holycode` service में `security_opt` जोड़ें।
 
-v1.3.2 में Paperclip 2026.831.1 पर ही रहता है, इसलिए Paperclip का कोई नया migration या native runner default override नहीं है। Rollback के लिए अपग्रेड से पहले के untouched home, cache और workspace volumes को image `1.3.1` के साथ restore करें; v1.3.2 के साथ पहले ही शुरू किए गए volumes दोबारा इस्तेमाल न करें।
+v1.3.2 में Paperclip 2026.831.1 पर ही रहता है, इसलिए Paperclip का कोई नया migration या native runner default override नहीं है। Rollback के लिए अपग्रेड से पहले के untouched home, cache और workspace volumes को image `1.3.2` के साथ restore करें; v1.3.2 के साथ पहले ही शुरू किए गए volumes दोबारा इस्तेमाल न करें।
 
 v1.1.9 में Paperclip 2026.824.1 से 2026.831.1 पर migrations `0223`–`0230` के साथ migrate होता है। हटाए गए `brandColor` और `attachmentMaxBytes` fields निकाल दिए जाते हैं और चल रहे login sessions reset होते हैं; upgrade के बाद दोबारा login करें। Rollback के लिए untouched backup को image `1.1.8` के साथ restore करें। v1.1.9 से migrate हुए database के साथ `1.1.8` कभी शुरू न करें।
 

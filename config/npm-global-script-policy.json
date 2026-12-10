@@ -33,12 +33,12 @@
       },
       "reason": "OpenCode uses this script to hydrate its pinned platform CLI and refuses to start without it."
     },
-    "@anthropic-ai/claude-code@2.1.333": {
+    "@anthropic-ai/claude-code@2.1.341": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-bJ3mSNv5ggNvqiR0aYAwx+cydq4eMogq81K85JROPJxY9JUdGSZWu5y2PKFjKnvPqQMD3t7TIDGHcNaMTiR4JA==",
+      "integrity": "sha512-hriJ3ic2O/lNIIDIinwfpTqazQENt6HDN0cCPbo9Hz2ckrNshp3A6gCoiq8zjFGfzFZvfLVSTJw2NWZBr9TAcQ==",
       "scripts": {
         "postinstall": "node install.cjs"
       },
@@ -101,12 +101,12 @@
       },
       "reason": "The packaged Prisma engine is verified by the CLI smoke test."
     },
-    "pnpm@12.25.1": {
+    "pnpm@12.28.0": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag==",
+      "integrity": "sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==",
       "scripts": {
         "preinstall": "node install.js",
         "postinstall": "node install.js"

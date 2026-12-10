@@ -4,6 +4,14 @@ All notable changes to HolyCode will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.3] - 12/10/2026
+
+### Changed
+
+- Update Node to 24.24.0, Claude Code to 2.1.341 and pnpm to 12.28.0.
+- Update Vite to 8.4.2, Prettier to 3.10.2 and GitHub CLI to 2.106.1.
+- Refresh the Cursor SDK and Undici versions resolved by Paperclip within its existing dependency ranges.
+
 ## [1.3.2] - 12/02/2026
 
 ### Changed

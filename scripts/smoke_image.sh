@@ -508,7 +508,7 @@ PY
   jq -e ".loggedIn == false and .authMethod == \"none\"" /tmp/claude-auth-status.json >/dev/null
 
   pnpm --version | grep -Fx "$EXPECTED_PNPM"
-  node -e 'const pkg=require("/usr/local/lib/node_modules/pnpm/dist/node_modules/undici/package.json"); if(pkg.version!=="7.30.2") {console.error("pnpm bundled Undici version mismatch: expected 7.30.2, got "+pkg.version);process.exit(1)}; console.log(pkg.version)'
+  node -e 'const pkg=require("/usr/local/lib/node_modules/pnpm/dist/node_modules/undici/package.json"); if(pkg.version!=="7.30.5") {console.error("pnpm bundled Undici version mismatch: expected 7.30.5, got "+pkg.version);process.exit(1)}; console.log(pkg.version)'
   tsc --version | grep -Fx "Version $EXPECTED_TYPESCRIPT"
   command -v tsserver
   typescript_workspace="$(mktemp -d)"

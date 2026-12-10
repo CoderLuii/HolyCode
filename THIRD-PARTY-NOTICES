@@ -150,12 +150,12 @@ permits the namespace syscalls required by Chromium's sandbox.
 ## Claude Code CLI
 
 - License: SEE LICENSE IN README.md
-- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.333
-- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.333.tgz
+- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.341
+- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.341.tgz
 - Legal agreements: https://code.claude.com/docs/en/legal-and-compliance
-- Version: 2.1.333
+- Version: 2.1.341
 
-Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.333`.
+Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.341`.
 The pinned package must retain its `LICENSE.md` legal-agreements notice.
 Final native image validation must prove that the installed CLI and
 Linux native payload carry the same notice. This is artifact evidence, not a
@@ -178,27 +178,27 @@ architecture, and lifecycle-script body before running the exact embedded Postgr
 postinstall needed to hydrate its packaged library symlinks. Paperclip then runs as
 an unprivileged user. Used only when ENABLE_PAPERCLIP=true.
 
-### Paperclip-scoped Cursor SDK 1.5.3
+### Paperclip-scoped Cursor SDK 1.5.7
 
 - License: Cursor SDK License (use subject to Cursor's Terms of Service)
 - Copyright: Anysphere Inc.
 - Source: https://github.com/cursor/cursor
-- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.5.3
+- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.5.7
 
 The published npm payload includes `LICENSE.md` with the Cursor SDK License
-notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.5.3` through its
+notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.5.7` through its
 `^1.0.28` declaration. The installed SDK no longer declares Connect's Node
 transport. This records the bundled notice; it is not legal clearance for
 Cursor service use.
 
-### Paperclip-scoped jsdom 30.1.3 and Undici 8.14.0
+### Paperclip-scoped jsdom 30.1.3 and Undici 8.14.1
 
 - License: MIT (each package includes its own license text)
 - Sources: https://github.com/jsdom/jsdom and https://github.com/nodejs/undici
-- npm: https://www.npmjs.com/package/jsdom/v/30.1.3 and https://www.npmjs.com/package/undici/v/8.14.0
+- npm: https://www.npmjs.com/package/jsdom/v/30.1.3 and https://www.npmjs.com/package/undici/v/8.14.1
 
 Paperclip's server resolves jsdom 30.1.3; jsdom declares `undici ^8.12.1` and
-currently resolves Undici 8.14.0. HolyCode checks that owner graph and exercises
+currently resolves Undici 8.14.1. HolyCode checks that owner graph and exercises
 jsdom's loopback URL fetch. It no longer replaces Undici or changes an installed
 Connect dependency declaration.
 
@@ -207,7 +207,7 @@ Connect dependency declaration.
 - License: MIT
 - Copyright: GitHub, Inc.
 - Source: https://github.com/cli/cli
-- Version: 2.106.0
+- Version: 2.106.1
 
 Installed from the official upstream Linux release archive after SHA-256
 verification.
@@ -289,7 +289,7 @@ images must verify the installed package roots and separate workerd payloads.
 
 - License: MIT
 - Source: https://github.com/pnpm/pnpm
-- Version: 12.25.1
+- Version: 12.28.0
 
 The selected package manifest declares MIT. Its npm package has no license file
 at the package root, so this notice does not claim one is bundled.
@@ -298,9 +298,9 @@ at the package root, so this notice does not claim one is bundled.
 
 - License: MIT
 - Source: https://github.com/nodejs/undici
-- Version: 7.30.2
+- Version: 7.30.5
 
-The official pnpm 12.25.1 tarball owns this internal copy. HolyCode preserves
+The official pnpm 12.28.0 tarball owns this internal copy. HolyCode preserves
 that payload and checks its exact embedded manifest; npm and Paperclip retain
 their separate owner graphs.
 
@@ -308,7 +308,7 @@ their separate owner graphs.
 
 - License: MIT
 - Source: https://github.com/prettier/prettier
-- Version: 3.10.1
+- Version: 3.10.2
 
 ## tsx
 

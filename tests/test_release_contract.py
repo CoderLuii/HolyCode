@@ -86,16 +86,16 @@ class ReleaseContractTests(unittest.TestCase):
     def test_release_dependency_pins(self):
         expected = (
             "ARG S6_OVERLAY_VERSION=3.2.3.2",
-            "ARG GITHUB_CLI_VERSION=2.106.0",
+            "ARG GITHUB_CLI_VERSION=2.106.1",
             "ARG FZF_VERSION=0.75.0",
             "ARG LAZYGIT_VERSION=0.66.3",
             "ARG OPENCODE_VERSION=1.19.6",
-            "ARG CLAUDE_CODE_VERSION=2.1.333",
+            "ARG CLAUDE_CODE_VERSION=2.1.341",
             "ARG PAPERCLIP_VERSION=2026.831.1",
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.3",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
             "ARG OPENSPEC_VERSION=1.17.0",
-            "ARG PAPERCLIP_UNDICI_VERSION=8.14.0",
+            "ARG PAPERCLIP_UNDICI_VERSION=8.14.1",
             "ARG CLAUDE_AUTH_PLUGIN_VERSION=2.2.1",
             "ARG TYPESCRIPT_VERSION=6.0.3",
             "ARG NPM_VERSION=12.2.3",
@@ -104,9 +104,9 @@ class ReleaseContractTests(unittest.TestCase):
             "ARG PIP_VENDOR_PKG_RESOURCES_VERSION=70.3.0",
             "ARG SETUPTOOLS_VERSION=84.2.1",
             "ARG TSX_VERSION=4.23.15",
-            "ARG PNPM_VERSION=12.25.1",
-            "ARG VITE_VERSION=8.4.0",
-            "ARG PRETTIER_VERSION=3.10.1",
+            "ARG PNPM_VERSION=12.28.0",
+            "ARG VITE_VERSION=8.4.2",
+            "ARG PRETTIER_VERSION=3.10.2",
             "ARG PRISMA_VERSION=7.10.1",
             "ARG PRISMA_DEEPMERGE_VERSION=8.0.2",
             "ARG PRISMA_MYSQL2_VERSION=3.24.4",
@@ -250,11 +250,11 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_github_cli_uses_official_release_archive(self):
         self.assertNotIn("AS github-cli-builder", self.dockerfile)
-        self.assertIn("ARG GITHUB_CLI_VERSION=2.106.0", self.dockerfile)
+        self.assertIn("ARG GITHUB_CLI_VERSION=2.106.1", self.dockerfile)
         self.assertIn("${GH_SHA256}  /tmp/gh.tar.gz", self.dockerfile)
         self.assertIn(
-            "FROM node:24.23.0-trixie-slim@sha256:"
-            "83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143",
+            "FROM node:24.24.0-trixie-slim@sha256:"
+            "dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7",
             self.dockerfile,
         )
         self.assertIn("gh_${GITHUB_CLI_VERSION}_linux_${TARGETARCH}.tar.gz", self.dockerfile)
@@ -347,7 +347,7 @@ class ReleaseContractTests(unittest.TestCase):
             self.assertEqual(old_count, int(match.group(2)), lines[index])
             self.assertEqual(new_count, int(match.group(4)), lines[index])
         self.assertIn("verify-pip-vendor-record.py", self.dockerfile)
-        self.assertIn("ARG PAPERCLIP_UNDICI_VERSION=8.14.0", self.dockerfile)
+        self.assertIn("ARG PAPERCLIP_UNDICI_VERSION=8.14.1", self.dockerfile)
         self.assertNotIn("python3 python3-pip python3-venv", self.dockerfile)
         self.assertIn("python3 python3-venv", self.dockerfile)
         self.assertIn("python3 -m venv /tmp/holycode-pip-bootstrap", self.dockerfile)
@@ -481,13 +481,13 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_paperclip_resolved_owner_graph_is_guarded_without_obsolete_overlay(self):
         for value in (
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.3",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
-            "ARG PAPERCLIP_UNDICI_VERSION=8.14.0",
-            "sha512-tZXwtxEzxMrt08v3nYeMKQ+siLz2pbqKFCdoIYjevQIkF8orkX/IvNsRhFzCY/z0YcSF3+4VXy0BIdzsT4d9yg==",
+            "ARG PAPERCLIP_UNDICI_VERSION=8.14.1",
+            "sha512-940JqquS1INIbL2bAKiUQqm9pElP2KQxfHKOL5jZD5yHXNHqtc9HO1cJ0+xlpdn3fT9BxzKEHbyr3uCwz/iwVg==",
             'fail("Paperclip Cursor SDK version mismatch",',
             "sha512-hQMUPvRgN7KxsfIytDQji7bimuJeRQa6Qo5+iuiZQk5CafeRxLIA10/cG5YCBFNpD9RO3oqIiN4CO1Y44kxqXg==",
-            "sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==",
+            "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
             'adapter.dependencies["@cursor/sdk"]!=="^1.0.28"',
             'sdk.dependencies["@connectrpc/connect-node"]!==undefined',
             'jsdom.dependencies.undici!=="^8.12.1"',
@@ -525,7 +525,7 @@ class ReleaseContractTests(unittest.TestCase):
         if not node:
             self.skipTest("Node is required for the extracted build-guard fixture")
         fixture = json.loads(
-            (ROOT / "tests" / "fixtures" / "paperclip-undici-8.14.0.json").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "paperclip-undici-8.14.1.json").read_text(encoding="utf-8")
         )
         guard = re.search(
             r"node -e '([^'\n]*Paperclip Undici resolved version mismatch[^'\n]*)'",
@@ -1069,11 +1069,11 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("chromium-sandbox", self.dockerfile)
         self.assertIn("test -u /usr/lib/chromium/chrome-sandbox", self.dockerfile)
 
-    def test_v1_3_1_uses_v1_3_0_as_its_git_predecessor(self):
-        self.assertIn("RELEASE_VERSION: v1.3.2", self.protected)
-        self.assertIn("PREVIOUS_VERSION: v1.3.1", self.protected)
+    def test_release_uses_the_published_git_predecessor(self):
+        self.assertIn("RELEASE_VERSION: v1.3.3", self.protected)
+        self.assertIn("PREVIOUS_VERSION: v1.3.2", self.protected)
         self.assertIn(
-            "coderluii/holycode:1.3.1@sha256:3d7f703716f8a7282f2145b677c122af10dafafde6ad4c630b54b632bb567894",
+            "coderluii/holycode:1.3.2@sha256:e0f0e11893ffeea14669e54cac2f5a9f0b1e6c6a8a81e5f7ea16b8f20e37dfcc",
             self.protected,
         )
         self.assertIn("needs: release-validation", self.publish)
@@ -1095,11 +1095,11 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.1.9.md").is_file())
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.2.0.md").is_file())
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.2.1.md").is_file())
-        self.assertIn("v1.3.2 release pins", self.readme)
-        self.assertIn("dependency-audit-v1.3.2.md", self.readme)
-        self.assertIn("v1.3.2", self.dockerhub)
-        self.assertIn("@anthropic-ai/claude-code@2.1.333", self.readme)
-        self.assertIn("@anthropic-ai/claude-code@2.1.333", self.dockerhub)
+        self.assertIn("v1.3.3 release pins", self.readme)
+        self.assertIn("dependency-audit-v1.3.3.md", self.readme)
+        self.assertIn("v1.3.3", self.dockerhub)
+        self.assertIn("@anthropic-ai/claude-code@2.1.341", self.readme)
+        self.assertIn("@anthropic-ai/claude-code@2.1.341", self.dockerhub)
         self.assertIn("Linux Python 3.13 hash locks", audit)
         self.assertIn("Do not modify third-party package code or manifests", audit)
         self.assertIn("trace-engine 0.0.67", audit)
@@ -1139,8 +1139,8 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("not a zero-vulnerability claim", self.readme)
         self.assertIn("not a zero-vulnerability claim", self.dockerhub)
         self.assertIn("js-yaml 4.3.2", self.notices)
-        self.assertIn("Paperclip-scoped Cursor SDK 1.5.3", self.notices)
-        self.assertIn("Paperclip-scoped jsdom 30.1.3 and Undici 8.14.0", self.notices)
+        self.assertIn("Paperclip-scoped Cursor SDK 1.5.7", self.notices)
+        self.assertIn("Paperclip-scoped jsdom 30.1.3 and Undici 8.14.1", self.notices)
         self.assertNotIn("Undici 6.29.0 replacement", self.readme)
         self.assertIn("npm 12.2.3", self.notices)
         self.assertIn("Prisma 7.10.1", self.notices)
@@ -1153,11 +1153,11 @@ class ReleaseContractTests(unittest.TestCase):
             with self.subTest(security_policy=value):
                 self.assertIn(value, audit)
         for value in (
-            "@anthropic-ai/claude-code@2.1.333",
+            "@anthropic-ai/claude-code@2.1.341",
             "Version: 0.66.3",
             "Wrangler owns Miniflare 5.20261129.0-beta, workerd 1.20261129.1, and esbuild",
             "Version: 0.75.0",
-            "Version: 2.106.0",
+            "Version: 2.106.1",
             "Playwright",
             "Version: 1.65.2",
             "pandas",
@@ -1166,22 +1166,22 @@ class ReleaseContractTests(unittest.TestCase):
             with self.subTest(notice=value):
                 self.assertIn(value, self.notices)
 
-    def test_current_translation_summaries_match_v1_3_2(self):
+    def test_current_translation_summaries_match_release(self):
         for path in sorted((ROOT / "docs" / "translations").glob("README.*.md")):
             translation = path.read_text(encoding="utf-8")
             with self.subTest(translation=path.name):
                 for value in (
-                    "v1.3.2",
-                    "| Node.js | 24.23.0 (LTS) |",
+                    "v1.3.3",
+                    "| Node.js | 24.24.0 (LTS) |",
                     "OpenCode 1.19.6",
                     "OpenSpec 1.17.0",
-                    "Claude Code 2.1.333",
-                    "pnpm 12.25.1",
+                    "Claude Code 2.1.341",
+                    "pnpm 12.28.0",
                     "Wrangler 4.170.0",
                     "Miniflare 5.20261129.0-beta",
                     "workerd 1.20261129.1",
                     "Playwright 1.65.2",
-                    "`1.3.1`",
+                    "`1.3.2`",
                 ):
                     self.assertIn(value, translation)
 
@@ -1476,7 +1476,7 @@ class ReleaseContractTests(unittest.TestCase):
                 self.assertIn(pin, self.publish)
         self.assertNotIn("docker/setup-qemu-action@", self.publish)
         setup_node = (
-            "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0"
+            "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0"
         )
         self.assertIn(setup_node, self.pr_validation)
         self.assertIn(setup_node, self.protected)
@@ -1484,8 +1484,8 @@ class ReleaseContractTests(unittest.TestCase):
             "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
         )
         self.assertIn(upload_artifact, self.protected)
-        self.assertIn("node-version: 24.23.0", self.pr_validation)
-        self.assertIn("node-version: 24.23.0", self.protected)
+        self.assertIn("node-version: 24.24.0", self.pr_validation)
+        self.assertIn("node-version: 24.24.0", self.protected)
         self.assertIn(
             "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0",
             self.publish,
@@ -1597,7 +1597,7 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("ts.createProgram", self.smoke)
         self.assertIn('pnpm --version | grep -Fx "$EXPECTED_PNPM"', self.smoke)
         self.assertIn(
-            'pnpm bundled Undici version mismatch: expected 7.30.2',
+            'pnpm bundled Undici version mismatch: expected 7.30.5',
             self.smoke,
         )
         self.assertIn("pnpm install --offline --ignore-scripts", self.smoke)
@@ -1606,7 +1606,7 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_pnpm_bundled_undici_guard_matches_the_official_payload(self):
         fixture = json.loads(
-            (ROOT / "tests" / "fixtures" / "pnpm-12.25.1.json").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "pnpm-12.28.0.json").read_text(encoding="utf-8")
         )
         version = re.search(r"^ARG PNPM_VERSION=(\S+)$", self.dockerfile, re.MULTILINE).group(1)
         self.assertEqual(fixture["pnpm"]["version"], version)
@@ -1804,11 +1804,11 @@ class ReleaseContractTests(unittest.TestCase):
         policy = json.loads((ROOT / "config" / "npm-global-script-policy.json").read_text(encoding="utf-8"))
         self.assertEqual(policy["npmVersion"], "12.2.3")
         self.assertEqual(
-            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.333"]["integrity"],
-            "sha512-bJ3mSNv5ggNvqiR0aYAwx+cydq4eMogq81K85JROPJxY9JUdGSZWu5y2PKFjKnvPqQMD3t7TIDGHcNaMTiR4JA==",
+            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.341"]["integrity"],
+            "sha512-hriJ3ic2O/lNIIDIinwfpTqazQENt6HDN0cCPbo9Hz2ckrNshp3A6gCoiq8zjFGfzFZvfLVSTJw2NWZBr9TAcQ==",
         )
         self.assertEqual(
-            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.333"]["scripts"],
+            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.341"]["scripts"],
             {"postinstall": "node install.cjs"},
         )
         self.assertEqual(
@@ -1822,14 +1822,14 @@ class ReleaseContractTests(unittest.TestCase):
             "sha512-ASqCkTnd53qhWVKaqkPHOS/KbzaO8ps58nMuvRxfKsQOaXvzf0ncoyCdODEW+ond8tUHArF8Y9h2zfYqXcm8jw==",
         )
         self.assertNotIn("pnpm@12.14.0", policy["blockedScripts"])
-        self.assertIn("pnpm@12.25.1", policy["blockedScripts"])
+        self.assertIn("pnpm@12.28.0", policy["blockedScripts"])
         self.assertEqual(
-            policy["blockedScripts"]["pnpm@12.25.1"]["scripts"],
+            policy["blockedScripts"]["pnpm@12.28.0"]["scripts"],
             {"preinstall": "node install.js", "postinstall": "node install.js"},
         )
         self.assertEqual(
-            policy["blockedScripts"]["pnpm@12.25.1"]["integrity"],
-            "sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag==",
+            policy["blockedScripts"]["pnpm@12.28.0"]["integrity"],
+            "sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==",
         )
         self.assertIn("prisma@7.10.1", policy["blockedScripts"])
         self.assertIn("@prisma/engines@7.10.1", policy["blockedScripts"])
