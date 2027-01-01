@@ -32,7 +32,7 @@
 
 OpenCode running in a container with everything already installed. 50+ dev tools, 10+ AI providers, a sandboxed headless browser, persistent state, and Paperclip on top. Drop it on any machine and pick up exactly where you left off.
 
-**Chromium update.** v1.3.3 builds require official Debian `chromium`, `chromium-common`, and `chromium-sandbox` `156.0.8078.79-1~deb13u1` or newer on AMD64 and ARM64. Earlier images still need an upgrade; pull and restart to apply it. Fresh release scans determine which accepted upstream findings remain; this is not a zero-vulnerability claim. Avoid untrusted browser content and automation while known findings remain; see [the dependency audit](docs/dependency-audit-v1.3.3.md#security-delivery-policy). Keep the unprivileged user, setuid sandbox, seccomp profile, and closed browser port.
+**Chromium update.** v1.3.3 builds require official Debian `chromium`, `chromium-common`, and `chromium-sandbox` `156.0.8078.79-1~deb13u1` or newer on AMD64 and ARM64. Earlier images still need an upgrade; pull and restart to apply it. Fresh release scans determine which accepted upstream findings remain; this is not a zero-vulnerability claim. Avoid untrusted browser content and automation while known findings remain; see [the dependency audit](docs/dependency-audit-v1.3.4.md#security-delivery-policy). Keep the unprivileged user, setuid sandbox, seccomp profile, and closed browser port.
 
 Maintainer releases use one manual native AMD64/ARM64 workflow. Validate locally before pushing; then qualify one candidate and promote those exact images. See the [release guide](docs/local-validation.md) and [measured workflow results](docs/release-workflow-review.md).
 
@@ -479,7 +479,7 @@ Prefer Podman? HolyCode uses the same container image there too. The Podman guid
 </details>
 
 <details>
-<summary><strong>v1.3.3 release pins</strong></summary>
+<summary><strong>v1.3.4 release pins</strong></summary>
 
 | Component | Version |
 |-----------|---------|
@@ -487,20 +487,20 @@ Prefer Podman? HolyCode uses the same container image there too. The Podman guid
 | OpenSpec | 1.17.0; telemetry disabled, initialize a project explicitly with `openspec init --tools opencode` |
 | npm | 12.2.3 official payload, with its own node-gyp 13.0.0 and Undici 6.29.1; no dependency overlays |
 | PM2 | 7.1.2 official payload with upstream-owned `js-yaml` 4.3.2; no `get-uri`, `basic-ftp`, or dependency overlays |
-| Paperclip | 2026.831.1 compatibility hold; official Cursor SDK 1.5.7 and jsdom/Undici 30.1.3/8.14.1 graphs are checked without an Undici replacement; no new migration or native-runner default override |
+| Paperclip | 2026.831.1 compatibility hold; official Cursor SDK 1.7.0 and jsdom/Undici 30.1.3/8.14.1 graphs are checked without an Undici replacement; no new migration or native-runner default override |
 | Hermes | Bundled service temporarily removed; existing `.hermes` data is preserved |
 | CLIProxyAPI | Bundled sidecar removed; external endpoints remain supported |
 | s6-overlay | 3.2.3.2 |
 | eza | 0.23.5 |
 | fzf | 0.75.0 |
 | lazygit / delta | 0.66.3 / 0.23.0, official checksum-verified release binaries |
-| pnpm | 12.28.0 |
-| Vite | 8.4.2 |
-| ESLint | 10.16.0 |
-| Prettier | 3.10.2 |
-| Wrangler | 4.170.0 with Miniflare 5.20261129.0-beta, workerd 1.20261129.1, and upstream-owned, integrity-verified `sharp` 0.35.5; legacy service environments are not supported |
+| pnpm | 12.31.0 |
+| Vite | 8.4.6 |
+| ESLint | 10.17.0 |
+| Prettier | 3.10.3 |
+| Wrangler | 4.177.0 with Miniflare 5.20261217.1, workerd 1.20261217.1, and upstream-owned, integrity-verified `sharp` 0.35.5; legacy service environments are not supported |
 | Prisma | 7.10.1 with its published `deepmerge-ts` 8.0.2 and `mysql2` 3.24.4 dependency graph |
-| Lighthouse | 13.6.0 with trace engine 0.0.67 and upstream-declared `third-party-web` 0.30.0; no `legacy-javascript` |
+| Lighthouse | 13.9.1 with trace engine 0.0.72 and upstream-declared `third-party-web` 0.30.0; no `legacy-javascript` |
 | pip | 26.3 official payload; vendored msgpack 1.2.4, pkg_resources from setuptools 70.3.0, urllib3 2.8.0, and certifi 2026.11.20; no vendor repairs |
 | certifi | 2026.11.20 |
 | Netlify CLI and `serve` | Removed |
@@ -508,9 +508,9 @@ Prefer Podman? HolyCode uses the same container image there too. The Podman guid
 | Matplotlib / tqdm | 3.11.2 / 4.70.1 |
 | FastAPI / Uvicorn | 0.165.0 / 0.55.0 |
 | Playwright / pandas | 1.65.2 / 3.1.2 |
-| Claude stable | 2.1.341 |
-| GitHub CLI | 2.106.1, official checksum-verified release archive |
-| tsx | 4.23.15 |
+| Claude stable | 2.1.358 |
+| GitHub CLI | 2.108.0, official checksum-verified release archive |
+| tsx | 4.23.18 |
 | TypeScript | 6.0.3, held because TypeScript 7 removes the `tsserver` command and changes the stable programmatic API surface |
 | NumPy | 2.5.5 on Python 3.13 |
 | json-server | 0.17.4, held on the stable release instead of the 1.0 beta |
@@ -523,7 +523,7 @@ Release assets use digests, checksums, and action SHAs for hardening. npm lifecy
 
 OpenSpec stays on 1.17.0; its 2.0 migration needs separate command and project-format compatibility checks.
 
-The dated adoption, hold, and removal decisions, plus the required release gates, are in the [v1.3.3 dependency audit](docs/dependency-audit-v1.3.3.md).
+The dated adoption, hold, and removal decisions, plus the required release gates, are in the [v1.3.4 dependency audit](docs/dependency-audit-v1.3.4.md).
 
 </details>
 
@@ -783,7 +783,7 @@ Plugin cache is mounted separately at `./local-cache/opencode` by default so you
 
 Rebuild the container anytime. Run `docker compose pull && docker compose up -d` and your sessions, settings, and configs come back automatically.
 
-The Dockerfile pins direct npm, PyPI, and GitHub-release versions. Binary release assets use checksums, container bases use digests, and GitHub Actions use commit SHAs. Claude Code is installed from `@anthropic-ai/claude-code@2.1.341`. npm lifecycle scripts are disabled during installation. HolyCode validates each script package's version, integrity, architecture, and script body before running only the approved OpenCode, Claude Code, and Paperclip embedded PostgreSQL steps. The supported Claude Auth plugin is included as an integrity-verified offline payload. Python packages use a hash-locked requirements file, and new virtual environments can bootstrap audited packaging tools from the image's offline seed. Debian packages still resolve from current Trixie repositories at build time, so a later rebuild is not guaranteed to be byte-for-byte identical. User-installed plugins remain outside the image SBOM. Each release publishes per-platform SBOM and provenance attestations and runs per-platform vulnerability scans without promising universal freshness or zero total findings.
+The Dockerfile pins direct npm, PyPI, and GitHub-release versions. Binary release assets use checksums, container bases use digests, and GitHub Actions use commit SHAs. Claude Code is installed from `@anthropic-ai/claude-code@2.1.358`. npm lifecycle scripts are disabled during installation. HolyCode validates each script package's version, integrity, architecture, and script body before running only the approved OpenCode, Claude Code, and Paperclip embedded PostgreSQL steps. The supported Claude Auth plugin is included as an integrity-verified offline payload. Python packages use a hash-locked requirements file, and new virtual environments can bootstrap audited packaging tools from the image's offline seed. Debian packages still resolve from current Trixie repositories at build time, so a later rebuild is not guaranteed to be byte-for-byte identical. User-installed plugins remain outside the image SBOM. Each release publishes per-platform SBOM and provenance attestations and runs per-platform vulnerability scans without promising universal freshness or zero total findings.
 
 **SQLite WAL note.** The sessions database uses Write-Ahead Logging. Don't copy the `.db` file while the container is running. Stop the container first if you need to back up or migrate the database file.
 

@@ -4,11 +4,11 @@
 # ==============================================================================
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GITHUB_CLI_VERSION=2.106.1
+ARG GITHUB_CLI_VERSION=2.108.0
 # renovate: datasource=github-releases depName=junegunn/fzf
-ARG FZF_VERSION=0.75.0
+ARG FZF_VERSION=0.77.0
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
-ARG LAZYGIT_VERSION=0.66.3
+ARG LAZYGIT_VERSION=0.69.0
 
 FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 
@@ -19,17 +19,17 @@ ARG LAZYGIT_VERSION
 # renovate: datasource=github-releases depName=just-containers/s6-overlay
 ARG S6_OVERLAY_VERSION=3.2.3.2
 # renovate: datasource=github-releases depName=dandavison/delta
-ARG DELTA_VERSION=0.23.0
+ARG DELTA_VERSION=0.26.3
 # renovate: datasource=github-releases depName=eza-community/eza
 ARG EZA_VERSION=0.23.5
 # renovate: datasource=npm depName=opencode-ai
 ARG OPENCODE_VERSION=1.19.6
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.341
+ARG CLAUDE_CODE_VERSION=2.1.358
 # renovate: datasource=npm depName=paperclipai
 ARG PAPERCLIP_VERSION=2026.831.1
 # renovate: datasource=npm depName=@cursor/sdk
-ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7
+ARG PAPERCLIP_CURSOR_SDK_VERSION=1.7.0
 # renovate: datasource=npm depName=jsdom
 ARG PAPERCLIP_JSDOM_VERSION=30.1.3
 # renovate: datasource=npm depName=@fission-ai/openspec
@@ -49,13 +49,13 @@ ARG NPM_NODE_GYP_UNDICI_VERSION=6.29.1
 # renovate: datasource=npm depName=js-yaml
 ARG PM2_JS_YAML_VERSION=4.3.2
 # renovate: datasource=npm depName=tsx
-ARG TSX_VERSION=4.23.15
+ARG TSX_VERSION=4.23.18
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.28.0
+ARG PNPM_VERSION=12.31.0
 # renovate: datasource=npm depName=vite
-ARG VITE_VERSION=8.4.2
+ARG VITE_VERSION=8.4.6
 # renovate: datasource=npm depName=prettier
-ARG PRETTIER_VERSION=3.10.2
+ARG PRETTIER_VERSION=3.10.3
 # renovate: datasource=npm depName=prisma
 ARG PRISMA_VERSION=7.10.1
 # renovate: datasource=npm depName=deepmerge-ts
@@ -63,17 +63,17 @@ ARG PRISMA_DEEPMERGE_VERSION=8.0.2
 # renovate: datasource=npm depName=mysql2
 ARG PRISMA_MYSQL2_VERSION=3.24.4
 # renovate: datasource=npm depName=lighthouse
-ARG LIGHTHOUSE_VERSION=13.6.0
+ARG LIGHTHOUSE_VERSION=13.9.1
 # renovate: datasource=npm depName=wrangler
-ARG WRANGLER_VERSION=4.170.0
+ARG WRANGLER_VERSION=4.177.0
 # renovate: datasource=npm depName=miniflare
-ARG WRANGLER_MINIFLARE_VERSION=5.20261129.0-beta
+ARG WRANGLER_MINIFLARE_VERSION=5.20261217.1
 # renovate: datasource=npm depName=sharp
 ARG WRANGLER_SHARP_VERSION=0.35.5
 # renovate: datasource=npm depName=@img/sharp-libvips-linux-x64
 ARG WRANGLER_SHARP_LIBVIPS_VERSION=1.3.4
 # renovate: datasource=npm depName=eslint
-ARG ESLINT_VERSION=10.16.0
+ARG ESLINT_VERSION=10.17.0
 # renovate: datasource=pypi depName=numpy
 ARG NUMPY_VERSION=2.5.5
 # renovate: datasource=pypi depName=pip
@@ -83,8 +83,8 @@ ARG PIP_VENDOR_PKG_RESOURCES_VERSION=70.3.0
 ARG PIP_VENDOR_URLLIB3_VERSION=2.8.0
 # renovate: datasource=pypi depName=setuptools
 ARG SETUPTOOLS_VERSION=84.2.1
-ARG RELEASE_APT_REFRESH=2026-12-02
-ARG RELEASE_VERSION=v1.3.3
+ARG RELEASE_APT_REFRESH=2027-01-01
+ARG RELEASE_VERSION=v1.3.4
 ARG TARGETARCH
 
 LABEL org.opencontainers.image.source=https://github.com/CoderLuii/HolyCode \
@@ -196,8 +196,8 @@ RUN ln -sf /usr/bin/batcat /usr/local/bin/bat 2>/dev/null || true
 
 # ---------- fzf ----------
 RUN FZF_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59";; \
-      *) echo "0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c";; \
+      arm64) echo "9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e";; \
+      *) echo "20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/fzf.tar.gz \
       "https://github.com/junegunn/fzf/releases/download/v${FZF_VERSION}/fzf-${FZF_VERSION}-linux_${TARGETARCH}.tar.gz" && \
@@ -218,8 +218,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ---------- GitHub CLI ----------
 RUN GH_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024";; \
-      *) echo "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d";; \
+      arm64) echo "46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02";; \
+      *) echo "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/gh.tar.gz \
       "https://github.com/cli/cli/releases/download/v${GITHUB_CLI_VERSION}/gh_${GITHUB_CLI_VERSION}_linux_${TARGETARCH}.tar.gz" && \
@@ -232,8 +232,8 @@ RUN GH_SHA256=$(case "$TARGETARCH" in \
 # ---------- lazygit ----------
 RUN LAZYGIT_ARCH=$(case "$TARGETARCH" in arm64) echo "arm64";; *) echo "x86_64";; esac) && \
     LAZYGIT_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "ac0b48237f3d0283813e7154ec063237e519532feb0470c0881a1793ee78fd42";; \
-      *) echo "0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b";; \
+      arm64) echo "ab0770a6fc15f30642f0840b7fa36c50f718b153c4c1d5f81516249b8b3f6f93";; \
+      *) echo "d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/lazygit.tar.gz \
       "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_linux_${LAZYGIT_ARCH}.tar.gz" && \
@@ -246,8 +246,8 @@ RUN LAZYGIT_ARCH=$(case "$TARGETARCH" in arm64) echo "arm64";; *) echo "x86_64";
 # ---------- delta (git diff pager) ----------
 RUN DELTA_ARCH=$(case "$TARGETARCH" in arm64) echo "aarch64-unknown-linux-gnu";; *) echo "x86_64-unknown-linux-gnu";; esac) && \
     DELTA_SHA256=$(case "$TARGETARCH" in \
-      arm64) echo "372f3247b8a53201f254a914afebf168e56428d2bb4a2066c6cdf917c6a2ba21";; \
-      *) echo "eca9c305f0164bc51413f68aa0722c5bf9d879881fe006a65464ff4325519f26";; \
+      arm64) echo "55cb094e98d559d1449475dd9309d92e5f24abc1762dcf6e7cc8ea718ec96da1";; \
+      *) echo "ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916";; \
     esac) && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/delta.tar.gz \
       "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/delta-${DELTA_VERSION}-${DELTA_ARCH}.tar.gz" && \
@@ -404,29 +404,29 @@ RUN npm ls -g pm2 --all >/dev/null && \
     test ! -d /usr/local/lib/node_modules/pm2/node_modules/basic-ftp && \
     rm -rf /root/.npm
 
-# Wrangler 4.170.0 owns Miniflare 5.20261129.0-beta and workerd 1.20261129.1;
+# Wrangler 4.177.0 owns Miniflare 5.20261217.1 and workerd 1.20261217.1;
 # Miniflare owns the same workerd and the fixed Sharp release. Bind each owner.
 RUN WRANGLER_SHARP_INTEGRITY="sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==" && \
     test "$(npm view "sharp@${WRANGLER_SHARP_VERSION}" dist.integrity)" = "$WRANGLER_SHARP_INTEGRITY" && \
     test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.miniflare)" = "${WRANGLER_MINIFLARE_VERSION}" && \
-    test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261129.1" && \
+    test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261217.1" && \
     test "$(npm view "wrangler@${WRANGLER_VERSION}" dependencies.esbuild)" = "0.28.2" && \
     test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.sharp)" = "${WRANGLER_SHARP_VERSION}" && \
-    test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261129.1" && \
+    test "$(npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261217.1" && \
     WRANGLER_PACKAGE=/usr/local/lib/node_modules/wrangler/package.json && \
     WRANGLER_NODE_MODULES=/usr/local/lib/node_modules/wrangler/node_modules && \
     WRANGLER_MINIFLARE_PACKAGE="$WRANGLER_NODE_MODULES/miniflare/package.json" && \
     WRANGLER_WORKERD_PACKAGE="$WRANGLER_NODE_MODULES/workerd/package.json" && \
     WRANGLER_SHARP_DIR="$WRANGLER_NODE_MODULES/sharp" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_PACKAGE")" = "${WRANGLER_VERSION}" && \
-    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.miniflare!==process.argv[2] || pkg.dependencies.workerd!=="1.20261129.1" || pkg.dependencies.esbuild!=="0.28.2") process.exit(1)' \
+    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.miniflare!==process.argv[2] || pkg.dependencies.workerd!=="1.20261217.1" || pkg.dependencies.esbuild!=="0.28.2") process.exit(1)' \
       "$WRANGLER_PACKAGE" "${WRANGLER_MINIFLARE_VERSION}" && \
     node -e 'const pkg=require(process.argv[1]); if(pkg.version!==process.argv[2] || pkg.dependencies.sharp!==process.argv[3]) process.exit(1)' \
       "$WRANGLER_MINIFLARE_PACKAGE" "${WRANGLER_MINIFLARE_VERSION}" "${WRANGLER_SHARP_VERSION}" && \
-    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.workerd!=="1.20261129.1") process.exit(1)' \
+    node -e 'const pkg=require(process.argv[1]); if(pkg.dependencies.workerd!=="1.20261217.1") process.exit(1)' \
       "$WRANGLER_MINIFLARE_PACKAGE" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_WORKERD_PACKAGE")" = \
-      "1.20261129.1" && \
+      "1.20261217.1" && \
     test "$(node -p 'require(process.argv[1]).version' "$WRANGLER_SHARP_DIR/package.json")" = \
       "${WRANGLER_SHARP_VERSION}" && \
     case "${TARGETARCH}" in \
@@ -493,7 +493,7 @@ RUN npm i -g --ignore-scripts \
 # Paperclip's current Cursor SDK no longer installs Connect's Node transport.
 # The remaining Undici is jsdom's 8.x dependency; guard the resolved owners.
 RUN test "$(npm view "@cursor/sdk@${PAPERCLIP_CURSOR_SDK_VERSION}" dist.integrity)" = \
-      "sha512-940JqquS1INIbL2bAKiUQqm9pElP2KQxfHKOL5jZD5yHXNHqtc9HO1cJ0+xlpdn3fT9BxzKEHbyr3uCwz/iwVg==" && \
+      "sha512-Okn8tzugWVbHpGp3FQSr/uQ2UInG7GN/aZeACIttKdYHUutRRCKxPH+Jqn45OuZWOYkibN448ycFibzuQRa8Dw==" && \
     test "$(npm view "jsdom@${PAPERCLIP_JSDOM_VERSION}" dist.integrity)" = \
       "sha512-hQMUPvRgN7KxsfIytDQji7bimuJeRQa6Qo5+iuiZQk5CafeRxLIA10/cG5YCBFNpD9RO3oqIiN4CO1Y44kxqXg==" && \
     test "$(npm view "undici@${PAPERCLIP_UNDICI_VERSION}" dist.integrity)" = \

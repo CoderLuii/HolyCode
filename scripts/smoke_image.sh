@@ -597,9 +597,9 @@ EOF
   wrangler_miniflare_package=/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json
   wrangler_workerd_package=/usr/local/lib/node_modules/wrangler/node_modules/workerd/package.json
   wrangler_sharp_dir=/usr/local/lib/node_modules/wrangler/node_modules/sharp
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER || pkg.dependencies.miniflare!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.workerd!==\"1.20261129.1\" || pkg.dependencies.esbuild!==\"0.28.2\") process.exit(1)" "$wrangler_package"
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.sharp!==process.env.EXPECTED_WRANGLER_SHARP || pkg.dependencies.workerd!==\"1.20261129.1\") process.exit(1)" "$wrangler_miniflare_package"
-  node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261129.1\") process.exit(1)" "$wrangler_workerd_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER || pkg.dependencies.miniflare!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.workerd!==\"1.20261217.1\" || pkg.dependencies.esbuild!==\"0.28.2\") process.exit(1)" "$wrangler_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_MINIFLARE || pkg.dependencies.sharp!==process.env.EXPECTED_WRANGLER_SHARP || pkg.dependencies.workerd!==\"1.20261217.1\") process.exit(1)" "$wrangler_miniflare_package"
+  node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261217.1\") process.exit(1)" "$wrangler_workerd_package"
   node -e "const pkg=require(process.argv[1]); if(pkg.version!==process.env.EXPECTED_WRANGLER_SHARP) process.exit(1)" "$wrangler_sharp_dir/package.json"
   case "$(uname -m)" in
     x86_64) wrangler_sharp_arch=x64 ;;
@@ -710,7 +710,7 @@ EOF
   npm ls -g --all --json > "$npm_tree" 2>/tmp/holycode-npm-tree.stderr || npm_tree_status=$?
   test -s "$npm_tree"
   test "$npm_tree_status" -eq 0
-  node -e "const fs=require(\"fs\"); const tree=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); const fail=(label,expected,actual)=>{console.error(\`\${label}: expected \${JSON.stringify(expected)}, got \${JSON.stringify(actual)}\`);process.exit(1)}; const problems=tree.problems||[]; if(problems.length || tree.error) fail(\"npm tree problems\",[],problems); const lighthouse=tree.dependencies?.lighthouse; const trace=lighthouse?.dependencies?.[\"@paulirish/trace_engine\"]; const tracePkg=require(\"/usr/local/lib/node_modules/lighthouse/node_modules/@paulirish/trace_engine/package.json\"); const expectedGraph={lighthouse:\"13.6.0\",trace:\"0.0.67\",thirdPartyRange:\"*\",legacyRange:null,thirdParty:\"0.30.0\",legacy:null}; const actualGraph={lighthouse:lighthouse?.version??null,trace:trace?.version??null,thirdPartyRange:tracePkg.dependencies[\"third-party-web\"]??null,legacyRange:tracePkg.dependencies[\"legacy-javascript\"]??null,thirdParty:trace?.dependencies?.[\"third-party-web\"]?.version??null,legacy:trace?.dependencies?.[\"legacy-javascript\"]?.version??null}; if(JSON.stringify(actualGraph)!==JSON.stringify(expectedGraph)) fail(\"Lighthouse owner graph\",expectedGraph,actualGraph)" "$npm_tree"
+  node -e "const fs=require(\"fs\"); const tree=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); const fail=(label,expected,actual)=>{console.error(\`\${label}: expected \${JSON.stringify(expected)}, got \${JSON.stringify(actual)}\`);process.exit(1)}; const problems=tree.problems||[]; if(problems.length || tree.error) fail(\"npm tree problems\",[],problems); const lighthouse=tree.dependencies?.lighthouse; const trace=lighthouse?.dependencies?.[\"@paulirish/trace_engine\"]; const tracePkg=require(\"/usr/local/lib/node_modules/lighthouse/node_modules/@paulirish/trace_engine/package.json\"); const expectedGraph={lighthouse:\"13.9.1\",trace:\"0.0.72\",thirdPartyRange:\"*\",legacyRange:null,thirdParty:\"0.30.0\",legacy:null}; const actualGraph={lighthouse:lighthouse?.version??null,trace:trace?.version??null,thirdPartyRange:tracePkg.dependencies[\"third-party-web\"]??null,legacyRange:tracePkg.dependencies[\"legacy-javascript\"]??null,thirdParty:trace?.dependencies?.[\"third-party-web\"]?.version??null,legacy:trace?.dependencies?.[\"legacy-javascript\"]?.version??null}; if(JSON.stringify(actualGraph)!==JSON.stringify(expectedGraph)) fail(\"Lighthouse owner graph\",expectedGraph,actualGraph)" "$npm_tree"
   rm -f "$npm_tree" /tmp/holycode-npm-tree.stderr
   ! command -v vercel
   ! command -v sharp
@@ -723,7 +723,7 @@ EOF
   workerd_count=0
   while IFS= read -r package_json; do
     workerd_dir="${package_json%/package.json}"
-    node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261129.1\") process.exit(1)" "$package_json"
+    node -e "const pkg=require(process.argv[1]); if(pkg.version!==\"1.20261217.1\") process.exit(1)" "$package_json"
     test -x "$workerd_dir/bin/workerd"
     "$workerd_dir/bin/workerd" --version >/dev/null
     workerd_count=$((workerd_count + 1))

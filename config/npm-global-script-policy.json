@@ -33,14 +33,14 @@
       },
       "reason": "OpenCode uses this script to hydrate its pinned platform CLI and refuses to start without it."
     },
-    "@anthropic-ai/claude-code@2.1.341": {
+    "@anthropic-ai/claude-code@2.1.358": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-hriJ3ic2O/lNIIDIinwfpTqazQENt6HDN0cCPbo9Hz2ckrNshp3A6gCoiq8zjFGfzFZvfLVSTJw2NWZBr9TAcQ==",
+      "integrity": "sha512-vOhjx8df1dHH0dG1bIX7ww+xQaYmbZYbAgwHYNZzLPq78/iDfGthO9tBUbtu2sSuLacgtzAUTRrjlXWq/KfX6A==",
       "scripts": {
-        "postinstall": "node install.cjs"
+        "postinstall": "node -e \"require('./install.cjs')\""
       },
       "reason": "Claude Code uses this script to install its pinned platform-native binary."
     }
@@ -101,24 +101,24 @@
       },
       "reason": "The packaged Prisma engine is verified by the CLI smoke test."
     },
-    "pnpm@12.28.0": {
+    "pnpm@12.31.0": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==",
+      "integrity": "sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==",
       "scripts": {
         "preinstall": "node install.js",
         "postinstall": "node install.js"
       },
       "reason": "The packaged pnpm launchers work with lifecycle hydration blocked and are exercised by the offline project fixture."
     },
-    "workerd@1.20261129.1": {
+    "workerd@1.20261217.1": {
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "integrity": "sha512-ASqCkTnd53qhWVKaqkPHOS/KbzaO8ps58nMuvRxfKsQOaXvzf0ncoyCdODEW+ond8tUHArF8Y9h2zfYqXcm8jw==",
+      "integrity": "sha512-J39scuU5NNaULJ3AeKl3zziWCGkP/hnKg3z5qUtukfPp/3rZoQpOyrDkc9y7FAEOPKvkP5t5A2bWP7WimtyNhg==",
       "scripts": {
         "postinstall": "node install.js"
       },

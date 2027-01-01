@@ -2,7 +2,7 @@
   "description": "Selected published manifest fields used by the Paperclip owner guard",
   "sources": [
     "https://registry.npmjs.org/@paperclipai%2fadapter-cursor-cloud/2026.831.1",
-    "https://registry.npmjs.org/@cursor%2fsdk/1.5.7",
+    "https://registry.npmjs.org/@cursor%2fsdk/1.7.0",
     "https://registry.npmjs.org/@paperclipai%2fserver/2026.831.1",
     "https://registry.npmjs.org/jsdom/30.1.3",
     "https://registry.npmjs.org/undici/8.14.1"
@@ -15,12 +15,12 @@
       }
     },
     "@cursor/sdk": {
-      "version": "1.5.7",
+      "version": "1.7.0",
       "dependencies": {
         "@statsig/js-client": "3.31.0"
       },
       "dist": {
-        "integrity": "sha512-940JqquS1INIbL2bAKiUQqm9pElP2KQxfHKOL5jZD5yHXNHqtc9HO1cJ0+xlpdn3fT9BxzKEHbyr3uCwz/iwVg=="
+        "integrity": "sha512-Okn8tzugWVbHpGp3FQSr/uQ2UInG7GN/aZeACIttKdYHUutRRCKxPH+Jqn45OuZWOYkibN448ycFibzuQRa8Dw=="
       }
     },
     "@paperclipai/server": {

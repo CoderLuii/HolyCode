@@ -4,6 +4,15 @@ All notable changes to HolyCode will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.4] - 01/01/2027
+
+### Changed
+
+- Update Claude Code to 2.1.358, pnpm to 12.31.0, ESLint to 10.17.0, Prettier to 3.10.3 and tsx to 4.23.18.
+- Update Vite to 8.4.6, Lighthouse to 13.9.1, Wrangler to 4.177.0 with Miniflare 5.20261217.1 and workerd 1.20261217.1, GitHub CLI to 2.108.0, fzf to 0.77.0, lazygit to 0.69.0 and delta to 0.26.3.
+- Refresh the Cursor SDK resolved by Paperclip within its existing dependency ranges to 1.7.0.
+- Keep Paperclip 2026.831.1, TypeScript 6.0.3, Prisma 7.10.1 and the Node 24.24.0 base for a separate migration check.
+
 ## [1.3.3] - 12/10/2026
 
 ### Changed

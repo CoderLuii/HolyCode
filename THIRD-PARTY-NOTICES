@@ -150,12 +150,12 @@ permits the namespace syscalls required by Chromium's sandbox.
 ## Claude Code CLI
 
 - License: SEE LICENSE IN README.md
-- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.341
-- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.341.tgz
+- npm: https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.358
+- Artifact: https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.358.tgz
 - Legal agreements: https://code.claude.com/docs/en/legal-and-compliance
-- Version: 2.1.341
+- Version: 2.1.358
 
-Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.341`.
+Installed from the pinned npm package `@anthropic-ai/claude-code@2.1.358`.
 The pinned package must retain its `LICENSE.md` legal-agreements notice.
 Final native image validation must prove that the installed CLI and
 Linux native payload carry the same notice. This is artifact evidence, not a
@@ -178,15 +178,15 @@ architecture, and lifecycle-script body before running the exact embedded Postgr
 postinstall needed to hydrate its packaged library symlinks. Paperclip then runs as
 an unprivileged user. Used only when ENABLE_PAPERCLIP=true.
 
-### Paperclip-scoped Cursor SDK 1.5.7
+### Paperclip-scoped Cursor SDK 1.7.0
 
 - License: Cursor SDK License (use subject to Cursor's Terms of Service)
 - Copyright: Anysphere Inc.
 - Source: https://github.com/cursor/cursor
-- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.5.7
+- npm: https://www.npmjs.com/package/@cursor/sdk/v/1.7.0
 
 The published npm payload includes `LICENSE.md` with the Cursor SDK License
-notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.5.7` through its
+notice. Paperclip's Cursor adapter resolves `@cursor/sdk 1.7.0` through its
 `^1.0.28` declaration. The installed SDK no longer declares Connect's Node
 transport. This records the bundled notice; it is not legal clearance for
 Cursor service use.
@@ -207,7 +207,7 @@ Connect dependency declaration.
 - License: MIT
 - Copyright: GitHub, Inc.
 - Source: https://github.com/cli/cli
-- Version: 2.106.1
+- Version: 2.108.0
 
 Installed from the official upstream Linux release archive after SHA-256
 verification.
@@ -217,7 +217,7 @@ verification.
 - License: MIT
 - Copyright: Jesse Duffield
 - Source: https://github.com/jesseduffield/lazygit
-- Version: 0.66.3
+- Version: 0.69.0
 
 Installed from the official upstream Linux release archive after SHA-256
 verification.
@@ -276,9 +276,9 @@ and https://github.com/certifi/python-certifi.
 
 - License: Apache-2.0 OR MIT
 - Source: https://github.com/cloudflare/workers-sdk
-- Version: 4.170.0
+- Version: 4.177.0
 
-Wrangler owns Miniflare 5.20261129.0-beta, workerd 1.20261129.1, and esbuild
+Wrangler owns Miniflare 5.20261217.1, workerd 1.20261217.1, and esbuild
 0.28.2. The
 installed package manifests declare MIT for Miniflare and Apache-2.0 for
 workerd. Their selected npm package roots do not include license files, so this
@@ -289,7 +289,7 @@ images must verify the installed package roots and separate workerd payloads.
 
 - License: MIT
 - Source: https://github.com/pnpm/pnpm
-- Version: 12.28.0
+- Version: 12.31.0
 
 The selected package manifest declares MIT. Its npm package has no license file
 at the package root, so this notice does not claim one is bundled.
@@ -300,7 +300,7 @@ at the package root, so this notice does not claim one is bundled.
 - Source: https://github.com/nodejs/undici
 - Version: 7.30.5
 
-The official pnpm 12.28.0 tarball owns this internal copy. HolyCode preserves
+The official pnpm 12.31.0 tarball owns this internal copy. HolyCode preserves
 that payload and checks its exact embedded manifest; npm and Paperclip retain
 their separate owner graphs.
 
@@ -308,13 +308,13 @@ their separate owner graphs.
 
 - License: MIT
 - Source: https://github.com/prettier/prettier
-- Version: 3.10.2
+- Version: 3.10.3
 
 ## tsx
 
 - License: MIT
 - Source: https://github.com/privatenumber/tsx
-- Version: 4.23.15
+- Version: 4.23.18
 
 ## Vite
 
@@ -326,13 +326,13 @@ their separate owner graphs.
 
 - License: Apache-2.0
 - Source: https://github.com/GoogleChrome/lighthouse
-- Version: 13.6.0
+- Version: 13.9.1
 
 ## Lighthouse trace engine transitive dependency
 
 - License: BSD-3-Clause
-- Source: https://www.npmjs.com/package/@paulirish/trace_engine/v/0.0.67
-- Version: 0.0.67
+- Source: https://www.npmjs.com/package/@paulirish/trace_engine/v/0.0.72
+- Version: 0.0.72
 
 ## Lighthouse third-party-web transitive dependency
 
@@ -341,7 +341,7 @@ their separate owner graphs.
 - Version: 0.30.0
 
 Lighthouse declares `third-party-web` as `*`; HolyCode checks the selected
-0.30.0 graph without rewriting that declaration. Lighthouse 13.6.0 does not
+0.30.0 graph without rewriting that declaration. Lighthouse 13.9.1 does not
 include legacy-javascript.
 
 ## ESLint
@@ -397,7 +397,7 @@ LGPL-3.0-or-later.
 - License: MIT
 - Copyright: Junegunn Choi
 - Source: https://github.com/junegunn/fzf
-- Version: 0.75.0
+- Version: 0.77.0
 
 Installed from the official upstream Linux release archive after SHA-256
 verification.

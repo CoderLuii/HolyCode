@@ -86,13 +86,13 @@ class ReleaseContractTests(unittest.TestCase):
     def test_release_dependency_pins(self):
         expected = (
             "ARG S6_OVERLAY_VERSION=3.2.3.2",
-            "ARG GITHUB_CLI_VERSION=2.106.1",
-            "ARG FZF_VERSION=0.75.0",
-            "ARG LAZYGIT_VERSION=0.66.3",
+            "ARG GITHUB_CLI_VERSION=2.108.0",
+            "ARG FZF_VERSION=0.77.0",
+            "ARG LAZYGIT_VERSION=0.69.0",
             "ARG OPENCODE_VERSION=1.19.6",
-            "ARG CLAUDE_CODE_VERSION=2.1.341",
+            "ARG CLAUDE_CODE_VERSION=2.1.358",
             "ARG PAPERCLIP_VERSION=2026.831.1",
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.7.0",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
             "ARG OPENSPEC_VERSION=1.17.0",
             "ARG PAPERCLIP_UNDICI_VERSION=8.14.1",
@@ -103,19 +103,19 @@ class ReleaseContractTests(unittest.TestCase):
             "ARG PIP_VENDOR_MSGPACK_VERSION=1.2.4",
             "ARG PIP_VENDOR_PKG_RESOURCES_VERSION=70.3.0",
             "ARG SETUPTOOLS_VERSION=84.2.1",
-            "ARG TSX_VERSION=4.23.15",
-            "ARG PNPM_VERSION=12.28.0",
-            "ARG VITE_VERSION=8.4.2",
-            "ARG PRETTIER_VERSION=3.10.2",
+            "ARG TSX_VERSION=4.23.18",
+            "ARG PNPM_VERSION=12.31.0",
+            "ARG VITE_VERSION=8.4.6",
+            "ARG PRETTIER_VERSION=3.10.3",
             "ARG PRISMA_VERSION=7.10.1",
             "ARG PRISMA_DEEPMERGE_VERSION=8.0.2",
             "ARG PRISMA_MYSQL2_VERSION=3.24.4",
-            "ARG LIGHTHOUSE_VERSION=13.6.0",
-            "ARG WRANGLER_VERSION=4.170.0",
-            "ARG WRANGLER_MINIFLARE_VERSION=5.20261129.0-beta",
+            "ARG LIGHTHOUSE_VERSION=13.9.1",
+            "ARG WRANGLER_VERSION=4.177.0",
+            "ARG WRANGLER_MINIFLARE_VERSION=5.20261217.1",
             "ARG WRANGLER_SHARP_VERSION=0.35.5",
             "ARG WRANGLER_SHARP_LIBVIPS_VERSION=1.3.4",
-            "ARG ESLINT_VERSION=10.16.0",
+            "ARG ESLINT_VERSION=10.17.0",
             "requests==2.34.2",
             "pillow==13.0.0",
             "postgresql-client-17 redis-tools sqlite3",
@@ -250,7 +250,7 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_github_cli_uses_official_release_archive(self):
         self.assertNotIn("AS github-cli-builder", self.dockerfile)
-        self.assertIn("ARG GITHUB_CLI_VERSION=2.106.1", self.dockerfile)
+        self.assertIn("ARG GITHUB_CLI_VERSION=2.108.0", self.dockerfile)
         self.assertIn("${GH_SHA256}  /tmp/gh.tar.gz", self.dockerfile)
         self.assertIn(
             "FROM node:24.24.0-trixie-slim@sha256:"
@@ -428,8 +428,8 @@ class ReleaseContractTests(unittest.TestCase):
         for value in (
             "npm ls -g --all --json",
             'test "$npm_tree_status" -eq 0',
-            'lighthouse:\\"13.6.0\\"',
-            'trace:\\"0.0.67\\"',
+            'lighthouse:\\"13.9.1\\"',
+            'trace:\\"0.0.72\\"',
             'thirdPartyRange:\\"*\\"',
             'legacyRange:null',
             "npm tree problems",
@@ -481,10 +481,10 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_paperclip_resolved_owner_graph_is_guarded_without_obsolete_overlay(self):
         for value in (
-            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.5.7",
+            "ARG PAPERCLIP_CURSOR_SDK_VERSION=1.7.0",
             "ARG PAPERCLIP_JSDOM_VERSION=30.1.3",
             "ARG PAPERCLIP_UNDICI_VERSION=8.14.1",
-            "sha512-940JqquS1INIbL2bAKiUQqm9pElP2KQxfHKOL5jZD5yHXNHqtc9HO1cJ0+xlpdn3fT9BxzKEHbyr3uCwz/iwVg==",
+            "sha512-Okn8tzugWVbHpGp3FQSr/uQ2UInG7GN/aZeACIttKdYHUutRRCKxPH+Jqn45OuZWOYkibN448ycFibzuQRa8Dw==",
             'fail("Paperclip Cursor SDK version mismatch",',
             "sha512-hQMUPvRgN7KxsfIytDQji7bimuJeRQa6Qo5+iuiZQk5CafeRxLIA10/cG5YCBFNpD9RO3oqIiN4CO1Y44kxqXg==",
             "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
@@ -595,7 +595,7 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_wrangler_miniflare_sharp_is_native_and_owner_guarded_without_overlay(self):
         for value in (
-            "ARG WRANGLER_MINIFLARE_VERSION=5.20261129.0-beta",
+            "ARG WRANGLER_MINIFLARE_VERSION=5.20261217.1",
             "ARG WRANGLER_SHARP_VERSION=0.35.5",
             "ARG WRANGLER_SHARP_LIBVIPS_VERSION=1.3.4",
             "io.holycode.version.wrangler-miniflare",
@@ -607,9 +607,9 @@ class ReleaseContractTests(unittest.TestCase):
             "sha512-GJ//SSXbnwSDes02umB3nDJLFcQzw8a18V8fyhqr6tV515tOEMdImjjxj1AoafMRz56F3PHgftnj1QEKSU1zkw==",
             "sha512-Y3dgX/6lE2QhQb+Gxy0WZxfg9MEm/JBjamZpS2IklP7xIQoKN4hzAm7KcMVGtaVDt3neE9OKBC7vAfonA/Lr1A==",
             'npm view "wrangler@${WRANGLER_VERSION}" dependencies.miniflare)" = "${WRANGLER_MINIFLARE_VERSION}"',
-            'npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261129.1"',
+            'npm view "wrangler@${WRANGLER_VERSION}" dependencies.workerd)" = "1.20261217.1"',
             'npm view "wrangler@${WRANGLER_VERSION}" dependencies.esbuild)" = "0.28.2"',
-            'npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261129.1"',
+            'npm view "miniflare@${WRANGLER_MINIFLARE_VERSION}" dependencies.workerd)" = "1.20261217.1"',
             'dependencies.sharp!==process.argv[3]',
             "WRANGLER_SHARP_TARBALL",
             "WRANGLER_SHARP_NATIVE_TARBALL",
@@ -664,7 +664,7 @@ class ReleaseContractTests(unittest.TestCase):
             "EXPECTED_WRANGLER_SHARP_LIBVIPS",
             "/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json",
             "/usr/local/lib/node_modules/wrangler/node_modules/workerd/package.json",
-            'pkg.version!==\\"1.20261129.1\\"',
+            'pkg.version!==\\"1.20261217.1\\"',
             "workerd_count=0",
             '$(find /usr/local/lib/node_modules -path "*/workerd/package.json" -type f | sort)',
             'test "$workerd_count" -gt 0',
@@ -1070,10 +1070,10 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("test -u /usr/lib/chromium/chrome-sandbox", self.dockerfile)
 
     def test_release_uses_the_published_git_predecessor(self):
-        self.assertIn("RELEASE_VERSION: v1.3.3", self.protected)
-        self.assertIn("PREVIOUS_VERSION: v1.3.2", self.protected)
+        self.assertIn("RELEASE_VERSION: v1.3.4", self.protected)
+        self.assertIn("PREVIOUS_VERSION: v1.3.3", self.protected)
         self.assertIn(
-            "coderluii/holycode:1.3.2@sha256:e0f0e11893ffeea14669e54cac2f5a9f0b1e6c6a8a81e5f7ea16b8f20e37dfcc",
+            "coderluii/holycode:1.3.3@sha256:6db2e86944c94ff64fab7468e3bf7467d61d204813b87ada1662ea4caf5e4693",
             self.protected,
         )
         self.assertIn("needs: release-validation", self.publish)
@@ -1095,11 +1095,11 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.1.9.md").is_file())
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.2.0.md").is_file())
         self.assertTrue((ROOT / "docs" / "dependency-audit-v1.2.1.md").is_file())
-        self.assertIn("v1.3.3 release pins", self.readme)
-        self.assertIn("dependency-audit-v1.3.3.md", self.readme)
-        self.assertIn("v1.3.3", self.dockerhub)
-        self.assertIn("@anthropic-ai/claude-code@2.1.341", self.readme)
-        self.assertIn("@anthropic-ai/claude-code@2.1.341", self.dockerhub)
+        self.assertIn("v1.3.4 release pins", self.readme)
+        self.assertIn("dependency-audit-v1.3.4.md", self.readme)
+        self.assertIn("v1.3.4", self.dockerhub)
+        self.assertIn("@anthropic-ai/claude-code@2.1.358", self.readme)
+        self.assertIn("@anthropic-ai/claude-code@2.1.358", self.dockerhub)
         self.assertIn("Linux Python 3.13 hash locks", audit)
         self.assertIn("Do not modify third-party package code or manifests", audit)
         self.assertIn("trace-engine 0.0.67", audit)
@@ -1139,7 +1139,7 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("not a zero-vulnerability claim", self.readme)
         self.assertIn("not a zero-vulnerability claim", self.dockerhub)
         self.assertIn("js-yaml 4.3.2", self.notices)
-        self.assertIn("Paperclip-scoped Cursor SDK 1.5.7", self.notices)
+        self.assertIn("Paperclip-scoped Cursor SDK 1.7.0", self.notices)
         self.assertIn("Paperclip-scoped jsdom 30.1.3 and Undici 8.14.1", self.notices)
         self.assertNotIn("Undici 6.29.0 replacement", self.readme)
         self.assertIn("npm 12.2.3", self.notices)
@@ -1153,11 +1153,11 @@ class ReleaseContractTests(unittest.TestCase):
             with self.subTest(security_policy=value):
                 self.assertIn(value, audit)
         for value in (
-            "@anthropic-ai/claude-code@2.1.341",
-            "Version: 0.66.3",
-            "Wrangler owns Miniflare 5.20261129.0-beta, workerd 1.20261129.1, and esbuild",
-            "Version: 0.75.0",
-            "Version: 2.106.1",
+            "@anthropic-ai/claude-code@2.1.358",
+            "Version: 0.69.0",
+            "Wrangler owns Miniflare 5.20261217.1, workerd 1.20261217.1, and esbuild",
+            "Version: 0.77.0",
+            "Version: 2.108.0",
             "Playwright",
             "Version: 1.65.2",
             "pandas",
@@ -1171,22 +1171,22 @@ class ReleaseContractTests(unittest.TestCase):
             translation = path.read_text(encoding="utf-8")
             with self.subTest(translation=path.name):
                 for value in (
-                    "v1.3.3",
+                    "v1.3.4",
                     "| Node.js | 24.24.0 (LTS) |",
                     "OpenCode 1.19.6",
                     "OpenSpec 1.17.0",
-                    "Claude Code 2.1.341",
-                    "pnpm 12.28.0",
-                    "Wrangler 4.170.0",
-                    "Miniflare 5.20261129.0-beta",
-                    "workerd 1.20261129.1",
+                    "Claude Code 2.1.358",
+                    "pnpm 12.31.0",
+                    "Wrangler 4.177.0",
+                    "Miniflare 5.20261217.1",
+                    "workerd 1.20261217.1",
                     "Playwright 1.65.2",
-                    "`1.3.2`",
+                    "`1.3.3`",
                 ):
                     self.assertIn(value, translation)
 
     def test_release_apt_refresh_matches_preparation_date(self):
-        self.assertIn("ARG RELEASE_APT_REFRESH=2026-12-02", self.dockerfile)
+        self.assertIn("ARG RELEASE_APT_REFRESH=2027-01-01", self.dockerfile)
 
     def test_openspec_is_pinned_installed_and_telemetry_disabled(self):
         self.assertIn(
@@ -1606,7 +1606,7 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_pnpm_bundled_undici_guard_matches_the_official_payload(self):
         fixture = json.loads(
-            (ROOT / "tests" / "fixtures" / "pnpm-12.28.0.json").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "pnpm-12.31.0.json").read_text(encoding="utf-8")
         )
         version = re.search(r"^ARG PNPM_VERSION=(\S+)$", self.dockerfile, re.MULTILINE).group(1)
         self.assertEqual(fixture["pnpm"]["version"], version)
@@ -1804,12 +1804,12 @@ class ReleaseContractTests(unittest.TestCase):
         policy = json.loads((ROOT / "config" / "npm-global-script-policy.json").read_text(encoding="utf-8"))
         self.assertEqual(policy["npmVersion"], "12.2.3")
         self.assertEqual(
-            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.341"]["integrity"],
-            "sha512-hriJ3ic2O/lNIIDIinwfpTqazQENt6HDN0cCPbo9Hz2ckrNshp3A6gCoiq8zjFGfzFZvfLVSTJw2NWZBr9TAcQ==",
+            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.358"]["integrity"],
+            "sha512-vOhjx8df1dHH0dG1bIX7ww+xQaYmbZYbAgwHYNZzLPq78/iDfGthO9tBUbtu2sSuLacgtzAUTRrjlXWq/KfX6A==",
         )
         self.assertEqual(
-            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.341"]["scripts"],
-            {"postinstall": "node install.cjs"},
+            policy["allowScripts"]["@anthropic-ai/claude-code@2.1.358"]["scripts"],
+            {"postinstall": "node -e \"require('./install.cjs')\""},
         )
         self.assertEqual(
             policy["allowScripts"]["opencode-ai@1.19.6"]["integrity"],
@@ -1818,18 +1818,18 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertNotIn("esbuild@0.28.1", policy["blockedScripts"])
         self.assertIn("esbuild@0.28.2", policy["blockedScripts"])
         self.assertEqual(
-            policy["blockedScripts"]["workerd@1.20261129.1"]["integrity"],
-            "sha512-ASqCkTnd53qhWVKaqkPHOS/KbzaO8ps58nMuvRxfKsQOaXvzf0ncoyCdODEW+ond8tUHArF8Y9h2zfYqXcm8jw==",
+            policy["blockedScripts"]["workerd@1.20261217.1"]["integrity"],
+            "sha512-J39scuU5NNaULJ3AeKl3zziWCGkP/hnKg3z5qUtukfPp/3rZoQpOyrDkc9y7FAEOPKvkP5t5A2bWP7WimtyNhg==",
         )
         self.assertNotIn("pnpm@12.14.0", policy["blockedScripts"])
-        self.assertIn("pnpm@12.28.0", policy["blockedScripts"])
+        self.assertIn("pnpm@12.31.0", policy["blockedScripts"])
         self.assertEqual(
-            policy["blockedScripts"]["pnpm@12.28.0"]["scripts"],
+            policy["blockedScripts"]["pnpm@12.31.0"]["scripts"],
             {"preinstall": "node install.js", "postinstall": "node install.js"},
         )
         self.assertEqual(
-            policy["blockedScripts"]["pnpm@12.28.0"]["integrity"],
-            "sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==",
+            policy["blockedScripts"]["pnpm@12.31.0"]["integrity"],
+            "sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==",
         )
         self.assertIn("prisma@7.10.1", policy["blockedScripts"])
         self.assertIn("@prisma/engines@7.10.1", policy["blockedScripts"])
